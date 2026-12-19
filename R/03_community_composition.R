@@ -66,7 +66,29 @@ prepped_raw <- imap(assemblages, \(a, nm) prep_community(a$data, a$vars, "none",
 # Panels b, d and f: all fitted vectors. Vectors with a correlation above VECTOR_R_CUTOFF are black and labelled;
 # weaker vectors are thin, light grey and unlabelled (drawn underneath).
 # Fish and coral labels are italic (species and genus names); dots in names are shown as spaces.
-nmds_analysis <- function(a, p, label, italic_labels = FALSE) {
+# Places vector labels in a column on each side of the plot (right-hand arrows to the right, left-hand arrows to the left),
+# ordered by the height of each arrowhead and spaced so they do not overlap; returns label positions and leader-line ends
+column_labels <- function(strong, gap_mult = 2) {
+  ymax <- max(abs(strong$NMDS2)) * 1.08
+  xcol <- max(abs(strong$NMDS1)) * 1.12
+  gap  <- min(0.06, gap_mult * max(abs(strong$NMDS2)) / max(sum(strong$NMDS1 >= 0), sum(strong$NMDS1 < 0)))
+  spread <- function(y) {                    # keep the order, keep labels at least `gap` apart and close to their arrowheads
+    n <- length(y); q <- y
+    if (n > 1) for (it in 1:2000) {
+      for (i in 2:n) if (q[i - 1] - q[i] < gap) { m <- (q[i - 1] + q[i]) / 2; q[i - 1] <- m + gap / 2; q[i] <- m - gap / 2 }
+      q <- pmin(pmax(q, -ymax + (n - seq_len(n)) * gap), ymax - (seq_len(n) - 1) * gap)
+    }
+    q }
+  side <- function(d, x) {
+    d <- d[order(d$NMDS2, decreasing = TRUE), ]
+    d$ly <- spread(d$NMDS2); d$lx <- x; d$h <- as.numeric(x < 0); d$sx <- x - sign(x) * 0.012 * xcol; d }
+  lab <- rbind(side(strong[strong$NMDS1 >= 0, ], xcol), side(strong[strong$NMDS1 < 0, ], -xcol))
+  attr(lab, "xlim") <- c(-1, 1) * xcol * 1.75
+  attr(lab, "ylim") <- c(-1, 1) * ymax
+  lab
+}
+
+nmds_analysis <- function(a, p, label, italic_labels = FALSE, label_columns = FALSE) {
   nmds <- vegan::metaMDS(p$dist, k = 2, trymax = 500, trace = 0)
   message(label, " nMDS stress: ", round(nmds$stress, 3))
   nmds_data <- cbind(p$meta, as.data.frame(nmds$points)) |> mutate(Year = factor(Year, levels = sort(unique(Year))))
@@ -100,16 +122,29 @@ nmds_analysis <- function(a, p, label, italic_labels = FALSE) {
                  arrow = grid::arrow(length = grid::unit(0.12, "cm")), linewidth = 0.3, colour = "grey70") +
     geom_segment(data = strong, aes(x = 0, y = 0, xend = NMDS1, yend = NMDS2),
                  arrow = grid::arrow(length = grid::unit(0.2, "cm")), linewidth = 0.7, colour = "black") +
-    ggrepel::geom_text_repel(data = strong, aes(NMDS1, NMDS2, label = species), size = 3, colour = "black",
-                             fontface = if (italic_labels) "italic" else "plain",
-                             max.overlaps = Inf, box.padding = 0.35, point.padding = 0.1,
-                             min.segment.length = Inf, seed = 1) +
-    scale_x_continuous(expand = expansion(mult = 0.15)) + scale_y_continuous(expand = expansion(mult = 0.1)) +
     labs(title = a$titles[2], x = "NMDS Dimension 1", y = "NMDS Dimension 2") + theme_classic()
+  if (label_columns) {
+    # Many labelled vectors (fish): labels in a column on each side, each joined to its arrowhead by a thin leader line,
+    # so every label is unambiguously attached to its own arrow
+    lab <- column_labels(strong)
+    vector_plot <- vector_plot +
+      geom_segment(data = lab, aes(x = NMDS1, y = NMDS2, xend = sx, yend = ly), colour = "grey60", linewidth = 0.2) +
+      geom_text(data = lab, aes(lx, ly, label = species, hjust = h), size = 2.9, colour = "black",
+                fontface = if (italic_labels) "italic" else "plain") +
+      scale_x_continuous(breaks = seq(-1.5, 1.5, 0.5)) +
+      coord_cartesian(xlim = attr(lab, "xlim"), ylim = attr(lab, "ylim"))
+  } else {
+    vector_plot <- vector_plot +
+      ggrepel::geom_text_repel(data = strong, aes(NMDS1, NMDS2, label = species), size = 3, colour = "black",
+                               fontface = if (italic_labels) "italic" else "plain",
+                               max.overlaps = Inf, box.padding = 0.35, point.padding = 0.1,
+                               min.segment.length = 0, segment.colour = "grey60", segment.size = 0.2, seed = 1) +
+      scale_x_continuous(expand = expansion(mult = 0.15)) + scale_y_continuous(expand = expansion(mult = 0.1))
+  }
   list(mds = mds_plot, vectors = vector_plot, stress = nmds$stress)
 }
 
-nmds <- list(Fish    = nmds_analysis(assemblages$Fish,    prepped$Fish,    "Fish",    italic_labels = TRUE),
+nmds <- list(Fish    = nmds_analysis(assemblages$Fish,    prepped$Fish,    "Fish",    italic_labels = TRUE, label_columns = TRUE),
              Benthic = nmds_analysis(assemblages$Benthic, prepped$Benthic, "Benthic"),
              Coral   = nmds_analysis(assemblages$Coral,   prepped$Coral,   "Coral",   italic_labels = TRUE))
 
@@ -139,8 +174,8 @@ fig3 <- ((nmds$Fish$mds | legend_table()) + plot_layout(widths = c(4, 1))) /
   nmds$Fish$vectors /
   (nmds$Benthic$mds | nmds$Benthic$vectors) /
   (nmds$Coral$mds   | nmds$Coral$vectors) +
-  plot_layout(heights = c(1, 1.5, 1, 1))
-FIG3_W <- 10; FIG3_H <- 20
+  plot_layout(heights = c(1, 2, 1, 1))
+FIG3_W <- 10; FIG3_H <- 22
 ggsave(out_path(res_dir, "Figure3_nMDS.png"),  fig3, width = FIG3_W, height = FIG3_H, dpi = 300)
 ggsave(out_path(res_dir, "Figure3_nMDS.pdf"),  fig3, width = FIG3_W, height = FIG3_H)
 ggsave(out_path(res_dir, "Figure3_nMDS.tiff"), fig3, width = FIG3_W, height = FIG3_H, dpi = 600, compression = "lzw")
