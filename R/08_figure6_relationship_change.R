@@ -2,9 +2,7 @@
 # 08_figure6_relationship_change.R
 # Figure 6: change in each fish-coral relationship through the disturbance-recovery cycle.
 #
-# Input:   outputs/temporal_slopes/fish_coral_relationship_change_table.csv (made by 07_temporal_slopes_brms.R);
-#          if that file is not there, data/fish coral relationship change table 2.csv is used.
-#          A summary table of slope trajectories.
+# Input:   outputs/temporal_slopes_counts/fish_coral_relationship_change_table.csv   (made by 07_temporal_slopes_brms.R)
 #          Row 1 = exposure zone, row 2 = trajectory (Stable, Stronger, Weaker, Change, Bounce back),
 #          columns A-B = coral genus and fish species. Each cell holds + (positive), - (negative),
 #          n (neutral: interval spans zero) or a sequence such as "+ to -".
@@ -22,8 +20,9 @@ source("R/00_setup.R")
 require_pkgs(c("readr", "cowplot")); library(readr)
 
 res_dir <- "figure6"
-new_table <- out_path("temporal_slopes", "fish_coral_relationship_change_table.csv")
-raw <- read_csv(if (file.exists(new_table)) new_table else CHANGE_TABLE_FILE, col_names = FALSE, show_col_types = FALSE)
+new_table <- out_path("temporal_slopes_counts", "fish_coral_relationship_change_table.csv")
+if (!file.exists(new_table)) stop("Run R/07_temporal_slopes_brms.R first (it makes ", new_table, ").", call. = FALSE)
+raw <- read_csv(new_table, col_names = FALSE, show_col_types = FALSE)
 
 # ---- 1. Column names from the two header rows ----------------------------------
 fill_right <- function(x) { last <- NA_character_

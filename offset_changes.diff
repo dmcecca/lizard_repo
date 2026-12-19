@@ -1,0 +1,213 @@
+diff --git a/R/06_exposure_slope_contrasts.R b/R/06_exposure_slope_contrasts.R
+index d96f5d7..60b6a27 100644
+--- a/R/06_exposure_slope_contrasts.R
++++ b/R/06_exposure_slope_contrasts.R
+@@ -12,8 +12,10 @@
+ #   skipped_pairs.csv                                             fish x coral pairs not fitted, and why
+ #   Exposure_contrasts_heatmap.pdf
+ #
+-# Response: fish density (individuals per 1000 m2; integer-valued, counts x 4 or 20), as in the original analysis
+-# Model:    fish ~ 1 + Exposure + coral_sc + coral_sc:Exposure + f(SiteTransect, iid), family nbinomial
++# Response: raw fish counts per transect (density / 4 for the 5 m belt, / 20 for the 1 m belt; see to_counts() in 00_setup.R),
++#           with log(surveyed area in units of 1000 m2) as an offset, so coefficients stay on the per-1000 m2 scale.
++#           (Set COUNT_MODEL <- FALSE to reproduce the original analysis on density values.)
++# Model:    fish ~ 1 + Exposure + coral_sc + coral_sc:Exposure + offset(log(area_1000)) + f(SiteTransect, iid), family nbinomial
+ #           (SiteTransect = one ID per transect position: site, depth stratum and transect number)
+ #           (coral_sc = coral cover standardised within each model: mean 0, SD 1)
+ # Run time: minutes for the BRT pairs (hours for all pairs). Fitted models are saved and re-used on later runs.
+@@ -27,7 +29,8 @@ source("R/00_setup.R")
+ require_pkgs(c("INLA"))
+ library(INLA)
+ 
+-res_dir <- "inla_exposure_slopes"
++COUNT_MODEL <- TRUE   # TRUE: raw counts + area offset (revision); FALSE: density values (original submission)
++res_dir <- if (COUNT_MODEL) "inla_exposure_slopes_counts" else "inla_exposure_slopes"   # separate folders, so cached models are not mixed
+ model_dir <- dirname(out_path(res_dir, "models", ".keep"))
+ 
+ # ---- Settings (as in the Methods) ---------------------------------------------
+@@ -38,7 +41,7 @@ MIN_CORAL_UNIQUE <- 2     # minimum distinct coral cover values
+ MIN_NONZERO_LEVEL <- 5    # per exposure level: minimum non-zero fish records ...
+ MIN_ROWS_LEVEL   <- 3     # ... and minimum observations ...
+ MIN_CORAL_UNIQUE_LEVEL <- 2   # ... and distinct coral cover values; failing levels are dropped
+-NSAMP            <- 400   # posterior samples per model
++NSAMP            <- 4000  # posterior samples per model (400 in the original submission)
+ BRT_PAIRS_ONLY   <- TRUE  # fit only the fish x coral pairs identified as influential in the BRTs
+ set.seed(SEED_MASTER)
+ 
+@@ -56,10 +59,14 @@ nested <- lizard |>
+   select(Site, Exposure, Depth, Transect, SiteTransect, all_of(fish_cols), all_of(coral_cols)) |>
+   pivot_longer(all_of(fish_cols),  names_to = "fish",  values_to = "fish_abundance") |>
+   pivot_longer(all_of(coral_cols), names_to = "coral", values_to = "coral_abundance") |>
+-  group_by(coral, fish) |> nest() |> ungroup() |>
++  group_by(fish) |>
++  mutate(belt_mult = belt_multiplier(fish_abundance)) |>     # 4 (5 m belt, 250 m2) or 20 (1 m belt, 50 m2), per species
++  ungroup() |>
++  group_by(coral, fish, belt_mult) |> nest() |> ungroup() |>
+   mutate(label = paste0(fish, " _ ", coral),
+-         data = purrr::map(data, \(d) d |>
+-           mutate(fish_abundance = as.integer(round(fish_abundance)),
++         data = purrr::map2(data, belt_mult, \(d, m) d |>
++           mutate(fish_abundance = if (COUNT_MODEL) as.integer(round(fish_abundance / m)) else as.integer(round(fish_abundance)),
++                  area_1000 = if (COUNT_MODEL) 250 / m / 1000 else 1,   # 0.25 (5 m belt) or 0.05 (1 m belt); 1 = no offset
+                   coral_abundance = suppressWarnings(as.numeric(coral_abundance)),
+                   Exposure = factor(Exposure)) |>
+            filter(!is.na(fish_abundance), !is.na(coral_abundance), !is.na(Exposure), !is.na(SiteTransect)) |>
+@@ -103,7 +110,7 @@ fit_pair <- function(d, label) {
+   file <- file.path(model_dir, paste0("model_", safe_file(label), ".rds"))
+   if (file.exists(file)) return(readRDS(file))
+   mod <- tryCatch(
+-    inla(fish_abundance ~ 1 + Exposure + coral_sc + coral_sc:Exposure + f(SiteTransect, model = "iid"),
++    inla(fish_abundance ~ 1 + Exposure + coral_sc + coral_sc:Exposure + offset(log(area_1000)) + f(SiteTransect, model = "iid"),
+          data = d, family = FAMILY, control.predictor = list(compute = FALSE),
+          control.compute = list(config = TRUE), control.inla = list(strategy = "adaptive")),
+     error = function(e) e)
+@@ -143,7 +150,10 @@ contrast_pair <- function(mod, d) {
+     dr <- slopes[[pr[1]]] - slopes[[pr[2]]]
+     tibble(exposure_levels_used = paste(levs, collapse = ";"), contrast = paste0(pr[1], "_minus_", pr[2]),
+            mean = mean(dr), sd = sd(dr), q025 = as.numeric(quantile(dr, 0.025)), q975 = as.numeric(quantile(dr, 0.975)),
+-           prob_gt0 = mean(dr > 0), n_obs = nrow(d), n_nonzero = sum(d$fish_abundance > 0))
++           prob_gt0 = mean(dr > 0), n_obs = nrow(d), n_nonzero = sum(d$fish_abundance > 0),
++           # the same interval from only the first 400 draws (the original number), to show the estimates are stable
++           q025_400 = as.numeric(quantile(dr[1:min(400, length(dr))], 0.025)),
++           q975_400 = as.numeric(quantile(dr[1:min(400, length(dr))], 0.975)))
+   })
+   list(tab = tab, reason = NA_character_)
+ }
+@@ -185,4 +195,38 @@ if (nrow(contrasts_all) > 0) {
+     theme_minimal() + theme(axis.text.y = element_text(size = 6, face = "italic"))
+   ggsave(out_path(res_dir, "Exposure_contrasts_heatmap.pdf"), heat, width = 12, height = 8)
+ }
++# ---- 8. Checks for the reviewer reply ---------------------------------------------
++# (a) Number of posterior draws: do any contrasts change classification between 400 and NSAMP draws?
++draw_check <- contrasts_all |>
++  mutate(sig_all = q025 > 0 | q975 < 0, sig_400 = q025_400 > 0 | q975_400 < 0) |>
++  summarise(contrasts = n(), supported_with_all_draws = sum(sig_all), supported_with_400 = sum(sig_400),
++            classification_differs = sum(sig_all != sig_400),
++            max_abs_change_in_CrI_limit = max(abs(c(q025 - q025_400, q975 - q975_400))))
++write.csv(draw_check, out_path(res_dir, "check_posterior_draws_400_vs_all.csv"), row.names = FALSE)
++print(draw_check)
++
++# (b) Counts + offset versus the original density models (needs the original run in outputs/inla_exposure_slopes/)
++orig_file <- out_path("inla_exposure_slopes", "all_exposure_slope_contrasts.csv")
++if (COUNT_MODEL && file.exists(orig_file)) {
++  orig <- read.csv(orig_file)
++  cmp <- inner_join(orig |> select(fish, coral, contrast, mean_orig = mean, q025_orig = q025, q975_orig = q975),
++                    contrasts_all |> select(fish, coral, contrast, mean_new = mean, q025_new = q025, q975_new = q975),
++                    by = c("fish", "coral", "contrast")) |>
++    mutate(width_ratio = (q975_new - q025_new) / (q975_orig - q025_orig),
++           sig_orig = q025_orig > 0 | q975_orig < 0, sig_new = q025_new > 0 | q975_new < 0)
++  write.csv(cmp, out_path(res_dir, "comparison_counts_vs_density_contrasts.csv"), row.names = FALSE)
++  cmp_summary <- cmp |> summarise(
++    contrasts_in_both = n(), contrasts_original = nrow(orig), contrasts_new = nrow(contrasts_all),
++    correlation_of_mean_contrasts = cor(mean_orig, mean_new),
++    median_CrI_width_ratio_new_over_orig = median(width_ratio),
++    supported_original = sum(sig_orig), supported_new = sum(sig_new),
++    supported_in_both = sum(sig_orig & sig_new), lost_support = sum(sig_orig & !sig_new),
++    gained_support = sum(!sig_orig & sig_new),
++    same_direction_when_supported_in_both = sum(sig_orig & sig_new & sign(mean_orig) == sign(mean_new)))
++  write.csv(cmp_summary, out_path(res_dir, "comparison_counts_vs_density_summary.csv"), row.names = FALSE)
++  print(t(cmp_summary))
++} else if (COUNT_MODEL) {
++  message("Original results not found (", orig_file, "): run once with COUNT_MODEL <- FALSE to get the comparison.")
++}
++
+ message("Done: ", nrow(contrasts_all), " contrasts (", nrow(significant), " with 95% CrI excluding zero)")
+diff --git a/R/07_temporal_slopes_brms.R b/R/07_temporal_slopes_brms.R
+index 6abfaaa..ec51412 100644
+--- a/R/07_temporal_slopes_brms.R
++++ b/R/07_temporal_slopes_brms.R
+@@ -6,8 +6,10 @@
+ #   2011 (pre-disturbance), 2015/2017 (disturbance; the average of the two years' slopes), 2020 (post-disturbance).
+ # The three slopes are turned into a trajectory class, which gives the table used to draw Figure 6.
+ #
+-# Model (one per pair and exposure zone):   fish density ~ coral_sc * Year + (1 | SiteDepthTransect)
+-#   fish density = the density values in the data file (counts per 1000 m2), zero-inflated Poisson
++# Model (one per pair and exposure zone):   fish count ~ coral_sc * Year + offset(log(area_1000)) + (1 | SiteDepthTransect)
++#   fish count   = raw counts per transect (density / 4 for the 5 m belt, / 20 for the 1 m belt), zero-inflated Poisson
++#   area_1000    = surveyed area in units of 1000 m2 (0.25 or 0.05), so coefficients stay on the per-1000 m2 scale
++#   (Set COUNT_MODEL <- FALSE to reproduce the original analysis on density values.)
+ #   coral_sc     = coral cover standardised within each model (mean 0, SD 1)
+ #   SiteDepthTransect = one ID per transect position (site, depth stratum and transect number)
+ #   Priors: intercept normal(-2.3, 1.5); coefficients normal(0, 1); random-effect SD student-t(3, 0, 1.5); zero-inflation beta(1, 1)
+@@ -40,7 +42,8 @@ SEED   <- SEED_MASTER
+ EXPOSURES    <- c("Lagoon", "Sheltered", "Oblique", "Exposed")
+ TRAJECTORIES <- c("Stable", "Stronger", "Weaker", "Change", "Bounce back")
+ 
+-res_dir   <- "temporal_slopes"
++COUNT_MODEL <- TRUE   # TRUE: raw counts + area offset (revision); FALSE: density values (original submission)
++res_dir   <- if (COUNT_MODEL) "temporal_slopes_counts" else "temporal_slopes"   # separate folders, so cached slopes are not mixed
+ cache_dir <- dirname(out_path(res_dir, "model_slopes", ".keep"))
+ set.seed(SEED)
+ 
+@@ -52,6 +55,8 @@ lizard <- lizard |>
+   mutate(Year = factor(Year), Exposure = as.character(Exposure),
+          SiteDepthTransect = interaction(Site, Depth, Transect, sep = "-", drop = TRUE))
+ stopifnot(all(pairs$fish %in% names(lizard)), all(pairs$coral %in% names(lizard)))
++# Belt multiplier per species, from the whole data set (4 = 5 m belt, 250 m2; 20 = 1 m belt, 50 m2)
++belt_mult <- vapply(unique(pairs$fish), \(f) belt_multiplier(lizard[[f]]), numeric(1))
+ 
+ # ---- 2. Helpers ------------------------------------------------------------------
+ # 95% highest-density interval of a vector of posterior draws
+@@ -67,7 +72,10 @@ template_fit <- NULL
+ # Slopes of the three periods (matrix of posterior draws) for one pair in one exposure zone; NULL if it cannot be fitted
+ fit_slopes <- function(fish, coral, zone) {
+   d <- lizard |> filter(Exposure == zone) |>
+-    transmute(Year, SiteDepthTransect, y = as.integer(round(.data[[fish]])), coral = as.numeric(.data[[coral]])) |>
++    transmute(Year, SiteDepthTransect,
++              y = if (COUNT_MODEL) as.integer(round(.data[[fish]] / belt_mult[[fish]])) else as.integer(round(.data[[fish]])),
++              area_1000 = if (COUNT_MODEL) 250 / belt_mult[[fish]] / 1000 else 1,
++              coral = as.numeric(.data[[coral]])) |>
+     filter(!is.na(y), !is.na(coral)) |> droplevels()
+   period <- c("2011" = "2011", "2015" = "2015/2017", "2017" = "2015/2017", "2020" = "2020")[as.character(d$Year)]
+   nz <- tapply(d$y > 0, period, sum)
+@@ -79,7 +87,7 @@ fit_slopes <- function(fish, coral, zone) {
+   # The Stan model is compiled once (first fit) and reused for every later pair, which saves most of the run time
+   fit <- tryCatch({
+     if (is.null(template_fit)) {
+-      f1 <- brm(y ~ coral_sc * Year + (1 | SiteDepthTransect), data = d, family = fam, prior = priors,
++      f1 <- brm(y ~ coral_sc * Year + offset(log(area_1000)) + (1 | SiteDepthTransect), data = d, family = fam, prior = priors,
+                 chains = CHAINS, iter = ITER, warmup = WARMUP, cores = min(CHAINS, parallel::detectCores()),
+                 control = list(adapt_delta = 0.95, max_treedepth = 15), seed = SEED, refresh = 0, silent = 2)
+       template_fit <<- f1; f1
+@@ -184,4 +192,25 @@ write.csv(cmp, out_path(res_dir, "comparison_with_original_table.csv"), row.name
+ message("Cells in the original table: ", nrow(original), "; in the new table: ", nrow(cells),
+         "; present in both: ", sum(!is.na(cmp$original_cell) & !is.na(cmp$new_cell)),
+         "; same trajectory class: ", sum(cmp$same_class, na.rm = TRUE), "; identical cell: ", sum(cmp$same_cell, na.rm = TRUE))
++# ---- 6. Counts + offset versus the original density models (needs the original run in outputs/temporal_slopes/) ----
++orig_file <- out_path("temporal_slopes", "period_slopes_long.csv")
++if (COUNT_MODEL && file.exists(orig_file)) {
++  key <- c("coral", "fish", "zone")
++  o <- read.csv(orig_file) |> distinct(coral, fish, zone, trajectory_orig = trajectory, cell_orig = cell)
++  n <- long |> distinct(coral, fish, zone, trajectory_new = trajectory, cell_new = cell)
++  sl <- inner_join(read.csv(orig_file) |> select(all_of(key), period, slope_orig = slope, lo_o = lower95, hi_o = upper95),
++                   long |> select(all_of(key), period, slope_new = slope, lo_n = lower95, hi_n = upper95),
++                   by = c(key, "period"))
++  cmp <- full_join(o, n, by = key)
++  write.csv(cmp, out_path(res_dir, "comparison_counts_vs_density_cells.csv"), row.names = FALSE)
++  summ <- tibble(cells_original = sum(!is.na(cmp$trajectory_orig)), cells_new = sum(!is.na(cmp$trajectory_new)),
++                 cells_in_both = sum(!is.na(cmp$trajectory_orig) & !is.na(cmp$trajectory_new)),
++                 same_trajectory = sum(cmp$trajectory_orig == cmp$trajectory_new, na.rm = TRUE),
++                 identical_cell = sum(cmp$trajectory_orig == cmp$trajectory_new & cmp$cell_orig == cmp$cell_new, na.rm = TRUE),
++                 correlation_of_period_slopes = cor(sl$slope_orig, sl$slope_new),
++                 median_interval_width_ratio_new_over_orig = median((sl$hi_n - sl$lo_n) / (sl$hi_o - sl$lo_o)))
++  write.csv(summ, out_path(res_dir, "comparison_counts_vs_density_summary.csv"), row.names = FALSE)
++  print(t(summ))
++  print(table(original = cmp$trajectory_orig, new = cmp$trajectory_new, useNA = "ifany"))
++}
+ message("Done: table written to ", file.path(OUT_DIR, res_dir))
+diff --git a/README.md b/README.md
+index f9544fd..1959fd6 100644
+--- a/README.md
++++ b/README.md
+@@ -25,9 +25,9 @@ Scripts can be run in any order, except:
+ | `04_brt_total_metrics.R` | BRTs for total density, richness and biomass | Figure 4 |
+ | `05_brt_species.R` | BRTs for each fish species | Figure 5, Table S5 |
+ | `05b_redraw_figure5.R` | Redraws Figure 5 from saved results (seconds) | Figure 5 |
+-| `06_exposure_slope_contrasts.R` | Differences between exposure zones in the slopes of the fish–coral pairs used in the temporal analysis (INLA) | contrast tables |
++| `06_exposure_slope_contrasts.R` | Differences between exposure zones in the slopes of the fish–coral pairs used in the temporal analysis (INLA negative binomial on raw counts, with log(surveyed area) as an offset; 4,000 posterior draws). Also checks the contrasts against 400 draws and, if the original density run is present, against the original results | contrast tables, checks |
+ | `06b_exposure_contrast_figure.R` | Figure and table summarising the exposure contrasts from 06 | Figure S3, Table S6 |
+-| `07_temporal_slopes_brms.R` | Bayesian (brms) fish–coral slopes in 2011, 2015/2017 and 2020 for each pair and exposure zone (zero-inflated Poisson on density values); classifies each pair × zone as stable, stronger, weaker, change or bounce back; builds the Figure 6 table | relationship-change tables |
++| `07_temporal_slopes_brms.R` | Bayesian (brms) fish–coral slopes in 2011, 2015/2017 and 2020 for each pair and exposure zone (zero-inflated Poisson on raw counts, with log(surveyed area) as an offset); classifies each pair × zone as stable, stronger, weaker, change or bounce back; builds the Figure 6 table | relationship-change tables |
+ | `07b_temporal_slopes_brms_counts.R` | Check on 07: the same slopes from raw counts with a negative binomial model | relationship-change table (counts) |
+ | `08_figure6_relationship_change.R` | Draws Figure 6 from the relationship-change table | Figure 6 |
+ | `08b_figureS4_caterpillar.R` | Draws Figure S4a–d (slopes in each period, one plot per exposure zone) from the brms output of 07 | Figure S4a–d, pattern tables |

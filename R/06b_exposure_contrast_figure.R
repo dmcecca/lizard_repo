@@ -1,16 +1,16 @@
 # =============================================================================
 # 06b_exposure_contrast_figure.R
-# Figure and tables summarising script 06: do fish-coral slopes differ among exposure zones?
-# Uses the contrasts for the fish x coral pairs identified as influential in the BRTs (one contrast = one fish species x coral genus x pair of exposure zones;
-# a contrast is "supported" when its 95% credible interval excludes zero).
+# Figure S3 and Table S6: do fish-coral slopes differ among exposure zones? Summarises the output of script 06.
+# Uses the contrasts for the fish x coral pairs identified as influential in the BRTs (one contrast = one fish species x
+# coral genus x pair of exposure zones; a contrast is "supported" when its 95% credible interval excludes zero).
 #
-# Input:   outputs/inla_exposure_slopes/all_exposure_slope_contrasts.csv   (from 06)
+# Input:   outputs/inla_exposure_slopes_counts/all_exposure_slope_contrasts.csv   (made by 06_exposure_slope_contrasts.R)
 # Outputs (outputs/exposure_contrast_summary/):
-#   Exposure_contrasts_summary.pdf / .png     Figure: (a) share of contrasts supported for each pair of zones,
-#                                             (b) share supported for each coral genus, (c) size of the slope differences (Figure S3)
+#   Exposure_contrasts_summary.pdf / .png     Figure S3: (a) share of contrasts supported for each pair of zones,
+#                                             (b) share supported for each coral genus, (c) size of the slope differences
 #   Table_by_zone_contrast.csv                per pair of zones: contrasts, supported, % supported, median size of supported differences
 #   Table_by_coral_genus.csv                  per coral genus: contrasts, supported, % supported
-#   Exposure_contrast_summary_numbers.csv     the numbers quoted in the text, Table S6
+#   Exposure_contrast_summary_numbers.csv     the numbers quoted in the Results and in Table S6
 # Slope differences are on the log scale per SD of coral cover (coral cover is standardised within each model).
 # =============================================================================
 
@@ -21,7 +21,7 @@ source("R/00_setup.R")
 require_pkgs(c("patchwork")); library(patchwork)
 
 res_dir <- "exposure_contrast_summary"
-in_file <- out_path("inla_exposure_slopes", "all_exposure_slope_contrasts.csv")
+in_file <- out_path("inla_exposure_slopes_counts", "all_exposure_slope_contrasts.csv")
 if (!file.exists(in_file)) stop("Run R/06_exposure_slope_contrasts.R first (it makes ", in_file, ").", call. = FALSE)
 
 pair_list <- brt_pairs()

@@ -4,6 +4,7 @@
 #
 # Outputs (outputs/community/):
 #   Figure3_nMDS.(png|pdf|tiff)                     Figure 3 (nMDS and fitted vectors)
+#   Figure3_vectors_<assemblage>.csv                 every fitted vector with its correlation (r), r2 and envfit p-value
 #   Table3_PERMANOVA                                 Table 3 (Year + Exposure + Site)
 #   PERMANOVA_year_only_factor, betadisper_year      Year-only PERMANOVA and dispersion tests
 #   PERMANOVA_pairwise_all                           pairwise PERMANOVA (years, exposure zones)
@@ -28,7 +29,10 @@ res_dir <- "community"
 set.seed(SEED_MASTER)       # permutation tests, envfit, nMDS random starts
 N_PERM  <- 999
 YEAR_AS_FACTOR <- FALSE     # FALSE: Year is numeric (1 df) in Table 3; TRUE: Year is a 4-level factor (3 df)
-VECTOR_R_CUTOFF <- 0.5      # fitted vectors with correlation above this value are labelled
+VECTOR_R_CUTOFF <- 0.5      # fitted vectors with correlation above this value are drawn in black and labelled; the rest in grey, unlabelled
+EXPOSURE_SHAPES <- c(Exposed = 16, Oblique = 17, Sheltered = 15, Lagoon = 18)
+EXPOSURE_LTY    <- c(Exposed = "solid", Oblique = "22", Sheltered = "dotdash", Lagoon = "dotted")
+GREY_VECTORS <- "all"         # "all": every weaker vector is drawn in grey; "significant": only those with envfit p < 0.05
 
 # ---- 1. Data ----------------------------------------------------------------
 lizard <- read_lizard() |>
@@ -56,7 +60,11 @@ prepped_t3$Benthic <- prep_community(lizard_benthic, BENTHIC_VARS_PERMANOVA, "lo
 prepped_raw <- imap(assemblages, \(a, nm) prep_community(a$data, a$vars, "none", variance_filter = FALSE))
 
 # ---- 2. nMDS (Figure 3) -----------------------------------------------------
-# Panels b, d and f show only the fitted vectors with a correlation above VECTOR_R_CUTOFF (weaker vectors are not drawn).
+# Panels a, c and e: exposure zone = symbol, colour and ellipse; survey year = strength of the point colour (faint 2011 -> full 2020).
+# The usual ggplot legends are replaced by one legend 'table' (beside panel a): a column for each exposure zone (its symbol,
+# colour and ellipse line) and a row for each survey year (colour strength), so every symbol-shade combination is shown.
+# Panels b, d and f: all fitted vectors. Vectors with a correlation above VECTOR_R_CUTOFF are black and labelled;
+# weaker vectors are thin, light grey and unlabelled (drawn underneath).
 # Fish and coral labels are italic (species and genus names); dots in names are shown as spaces.
 nmds_analysis <- function(a, p, label, italic_labels = FALSE) {
   nmds <- vegan::metaMDS(p$dist, k = 2, trymax = 500, trace = 0)
@@ -68,8 +76,11 @@ nmds_analysis <- function(a, p, label, italic_labels = FALSE) {
     stat_ellipse(aes(group = Exposure, colour = Exposure, linetype = Exposure),
                  type = "norm", level = 0.68, linewidth = 0.8) +
     scale_colour_manual(values = exposure_cols, drop = FALSE, name = "Exposure") +
-    scale_alpha_manual(name = "Year", values = year_alpha) +
-    labs(title = a$titles[1], x = "NMDS Dimension 1", y = "NMDS Dimension 2") + theme_classic()
+    scale_shape_manual(values = EXPOSURE_SHAPES, drop = FALSE) +
+    scale_linetype_manual(values = EXPOSURE_LTY, drop = FALSE) +
+    scale_alpha_manual(values = year_alpha) +
+    labs(title = a$titles[1], x = "NMDS Dimension 1", y = "NMDS Dimension 2") +
+    theme_classic() + theme(legend.position = "none")
   
   fit <- vegan::envfit(nmds, p$species, perm = N_PERM)
   vec <- as.data.frame(vegan::scores(fit, display = "vectors"))
@@ -77,12 +88,19 @@ nmds_analysis <- function(a, p, label, italic_labels = FALSE) {
   vec$species     <- dplyr::recode(vec$species, "sand" = "Sand", "Coral genera" = "Generic richness",
                                    "Total scl coral cover" = "Hard coral")   # display names for benthic variables
   vec$correlation <- sqrt(vec$NMDS1^2 + vec$NMDS2^2)
-  vec <- vec[vec$correlation > VECTOR_R_CUTOFF, ]          # drop the weaker (previously grey) vectors
-  
-  vector_plot <- ggplot(vec) +
-    geom_segment(aes(x = 0, y = 0, xend = NMDS1, yend = NMDS2),
+  vec$strong      <- vec$correlation > VECTOR_R_CUTOFF
+  write.csv(transform(vec, r2 = fit$vectors$r, p = fit$vectors$pvals), out_path(res_dir, paste0("Figure3_vectors_", label, ".csv")),
+            row.names = FALSE)                             # every vector, its correlation and envfit p-value
+  message(label, ": ", sum(vec$strong), " of ", nrow(vec), " vectors with r > ", VECTOR_R_CUTOFF)
+  weak <- vec[!vec$strong, ]; strong <- vec[vec$strong, ]
+  if (GREY_VECTORS == "significant") weak <- weak[fit$vectors$pvals[!vec$strong] < 0.05, ]
+
+  vector_plot <- ggplot() +
+    geom_segment(data = weak, aes(x = 0, y = 0, xend = NMDS1, yend = NMDS2),
+                 arrow = grid::arrow(length = grid::unit(0.12, "cm")), linewidth = 0.3, colour = "grey70") +
+    geom_segment(data = strong, aes(x = 0, y = 0, xend = NMDS1, yend = NMDS2),
                  arrow = grid::arrow(length = grid::unit(0.2, "cm")), linewidth = 0.7, colour = "black") +
-    ggrepel::geom_text_repel(aes(NMDS1, NMDS2, label = species), size = 3, colour = "black",
+    ggrepel::geom_text_repel(data = strong, aes(NMDS1, NMDS2, label = species), size = 3, colour = "black",
                              fontface = if (italic_labels) "italic" else "plain",
                              max.overlaps = Inf, box.padding = 0.35, point.padding = 0.1,
                              min.segment.length = Inf, seed = 1) +
@@ -95,11 +113,33 @@ nmds <- list(Fish    = nmds_analysis(assemblages$Fish,    prepped$Fish,    "Fish
              Benthic = nmds_analysis(assemblages$Benthic, prepped$Benthic, "Benthic"),
              Coral   = nmds_analysis(assemblages$Coral,   prepped$Coral,   "Coral",   italic_labels = TRUE))
 
-# Layout: a and b each span the full width (stacked); c-d and e-f sit below as pairs
-fig3 <- nmds$Fish$mds / nmds$Fish$vectors /
+# Legend table: columns = exposure zones (symbol, colour, ellipse line), rows = survey years (colour strength)
+legend_table <- function() {
+  zones <- EXPOSURE_LEVELS_GRADIENT; years <- names(year_alpha)
+  pts <- expand.grid(x = seq_along(zones), y = seq_along(years)) |>
+    mutate(Exposure = factor(zones[x], levels = zones), Year = years[y])
+  ell <- tibble(x = seq_along(zones), y = 0, Exposure = factor(zones, levels = zones))   # top row: ellipse line of each zone
+  ggplot() +
+    geom_point(data = pts, aes(x, -y, colour = Exposure, shape = Exposure, alpha = Year), size = 3.5) +
+    geom_segment(data = ell, aes(x = x - 0.32, xend = x + 0.32, y = y, yend = y, colour = Exposure, linetype = Exposure),
+                 linewidth = 0.8) +
+    annotate("text", x = seq_along(zones), y = 0.75, label = zones, angle = 45, hjust = 0, size = 3.2) +
+    annotate("text", x = 0.4, y = -seq_along(years), label = years, hjust = 1, size = 3.2) +
+    annotate("text", x = 0.4, y = 0, label = "Ellipse", hjust = 1, size = 3.2, fontface = "italic") +
+    annotate("text", x = 0.4, y = 0.75, label = "Survey year", hjust = 1, vjust = 0, size = 3.2, fontface = "bold") +
+    scale_colour_manual(values = exposure_cols) + scale_shape_manual(values = EXPOSURE_SHAPES) +
+    scale_linetype_manual(values = EXPOSURE_LTY) + scale_alpha_manual(values = year_alpha) +
+    coord_cartesian(xlim = c(-1.9, length(zones) + 1.0), ylim = c(-length(years) - 0.5, 2.6), clip = "off") +
+    labs(title = "Exposure zone") + theme_void() +
+    theme(legend.position = "none", plot.title = element_text(face = "bold", size = 9.5, hjust = 0.6))
+}
+
+# Layout: a (with the legend table beside it) and b each span the full width; c-d and e-f sit below as pairs
+fig3 <- ((nmds$Fish$mds | legend_table()) + plot_layout(widths = c(4, 1))) /
+  nmds$Fish$vectors /
   (nmds$Benthic$mds | nmds$Benthic$vectors) /
   (nmds$Coral$mds   | nmds$Coral$vectors) +
-  plot_layout(heights = c(1, 1.5, 1, 1), guides = "collect")
+  plot_layout(heights = c(1, 1.5, 1, 1))
 FIG3_W <- 10; FIG3_H <- 20
 ggsave(out_path(res_dir, "Figure3_nMDS.png"),  fig3, width = FIG3_W, height = FIG3_H, dpi = 300)
 ggsave(out_path(res_dir, "Figure3_nMDS.pdf"),  fig3, width = FIG3_W, height = FIG3_H)

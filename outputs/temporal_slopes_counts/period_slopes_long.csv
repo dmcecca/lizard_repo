@@ -1,0 +1,790 @@
+"coral","fish","zone","period","slope","lower95","upper95","symbol","trajectory","cell","zone_records","min_period_records"
+"Porites","Amblyglyphidodon.curacao","Lagoon","2011",1.04850128442859,0.891914995482466,1.20142035894787,"+","Weaker","+",60,12
+"Porites","Amblyglyphidodon.curacao","Lagoon","2015/2017",0.320426758057799,0.200350540965587,0.432560031100024,"+","Weaker","+",60,12
+"Porites","Amblyglyphidodon.curacao","Lagoon","2020",-0.0526170309916595,-0.19866569176861,0.0897971726867581,"n","Weaker","+",60,12
+"Porites","Amblyglyphidodon.curacao","Sheltered","2011",-0.322591908223364,-1.18226745739497,0.543574960523138,"n","Stable","n",29,7
+"Porites","Amblyglyphidodon.curacao","Sheltered","2015/2017",0.200223080420501,-0.146447725824061,0.520559491478203,"n","Stable","n",29,7
+"Porites","Amblyglyphidodon.curacao","Sheltered","2020",-0.2942733001582,-0.592706558231725,0.0046351930657238,"n","Stable","n",29,7
+"Porites","Amblyglyphidodon.curacao","Oblique","2011",0.151984484944834,-0.266582199800723,0.61426669947582,"n","Stronger","+",46,5
+"Porites","Amblyglyphidodon.curacao","Oblique","2015/2017",0.0891091508945538,-0.295562294962224,0.50465015038526,"n","Stronger","+",46,5
+"Porites","Amblyglyphidodon.curacao","Oblique","2020",1.58396869735439,0.47443157794055,2.6242141637963,"+","Stronger","+",46,5
+"Porites","Amblyglyphidodon.curacao","Exposed","2011",0.0763793754569465,-0.119148186801795,0.273162368929661,"n","Stable","n",61,11
+"Porites","Amblyglyphidodon.curacao","Exposed","2015/2017",-0.155881535701896,-0.57545552321119,0.252230074699582,"n","Stable","n",61,11
+"Porites","Amblyglyphidodon.curacao","Exposed","2020",0.354270296053026,-0.421196048412298,1.13525777493396,"n","Stable","n",61,11
+"Porites","Amblyglyphidodon.leucogaster","Lagoon","2011",-0.419567179892399,-1.59653146283426,0.770887769959984,"n","Stable","n",13,1
+"Porites","Amblyglyphidodon.leucogaster","Lagoon","2015/2017",-0.140371796467026,-1.30738776549417,1.01851105756347,"n","Stable","n",13,1
+"Porites","Amblyglyphidodon.leucogaster","Lagoon","2020",-1.10633427000889,-2.54757713949429,0.29968021642069,"n","Stable","n",13,1
+"Porites","Amblyglyphidodon.leucogaster","Oblique","2011",0.0998298137200923,-1.11627685071198,1.28322185856894,"n","Stable","n",16,1
+"Porites","Amblyglyphidodon.leucogaster","Oblique","2015/2017",0.372322607192184,-0.602992732406733,1.33476279100162,"n","Stable","n",16,1
+"Porites","Amblyglyphidodon.leucogaster","Oblique","2020",-0.41486055375413,-2.50917397276933,1.64274191716432,"n","Stable","n",16,1
+"Porites","Amblyglyphidodon.leucogaster","Exposed","2011",0.570917917227745,0.204865293189187,0.915343970191998,"+","Weaker","+",39,7
+"Porites","Amblyglyphidodon.leucogaster","Exposed","2015/2017",0.294426351794694,-0.236444027031212,0.843690179391615,"n","Weaker","+",39,7
+"Porites","Amblyglyphidodon.leucogaster","Exposed","2020",0.356223216337984,-0.583598664996316,1.30513889526628,"n","Weaker","+",39,7
+"Porites","Chromis.viridis","Lagoon","2011",-0.0440622689504101,-1.0989531080143,0.997589544829964,"n","Bounce back","n - n",24,3
+"Porites","Chromis.viridis","Lagoon","2015/2017",-1.56391706872002,-1.95472486997852,-1.18193298696815,"-","Bounce back","n - n",24,3
+"Porites","Chromis.viridis","Lagoon","2020",-0.0112165400278619,-0.138043454795138,0.123556925460207,"n","Bounce back","n - n",24,3
+"Porites","Chromis.viridis","Sheltered","2011",0.633874494456453,-1.08696993384044,2.24778021364227,"n","Stable","n",9,2
+"Porites","Chromis.viridis","Sheltered","2015/2017",1.25469483249448,-0.617848836912856,3.01582733456826,"n","Stable","n",9,2
+"Porites","Chromis.viridis","Sheltered","2020",0.140299182860365,-2.41690366716836,2.79264039652469,"n","Stable","n",9,2
+"Porites","Pomacentrus.lepidogenys","Lagoon","2011",0.214870666628306,-1.15571254998599,1.58747798046883,"n","Stable","n",9,1
+"Porites","Pomacentrus.lepidogenys","Lagoon","2015/2017",0.520459085085975,-1.01572884168599,2.20959205928767,"n","Stable","n",9,1
+"Porites","Pomacentrus.lepidogenys","Lagoon","2020",0.358323752827943,-1.22623217523699,1.76536633351492,"n","Stable","n",9,1
+"Porites","Pomacentrus.lepidogenys","Sheltered","2011",-0.345548227347135,-1.33294528054563,0.706510446941934,"n","Stronger","-",29,8
+"Porites","Pomacentrus.lepidogenys","Sheltered","2015/2017",-1.58165271258188,-2.33188349283679,-0.886102426226898,"-","Stronger","-",29,8
+"Porites","Pomacentrus.lepidogenys","Sheltered","2020",-2.44270235398111,-4.05347827272426,-0.951139787796592,"-","Stronger","-",29,8
+"Porites","Pomacentrus.lepidogenys","Oblique","2011",0.378230337091895,0.183585043839003,0.575251328531259,"+","Stronger","+",38,8
+"Porites","Pomacentrus.lepidogenys","Oblique","2015/2017",0.293498432366629,0.101982115212376,0.480854042962054,"+","Stronger","+",38,8
+"Porites","Pomacentrus.lepidogenys","Oblique","2020",0.988538662362813,0.631381508750565,1.34115676386182,"+","Stronger","+",38,8
+"Porites","Pomacentrus.lepidogenys","Exposed","2011",0.24348026667366,0.158103975578342,0.325878597903511,"+","Stronger","+",67,16
+"Porites","Pomacentrus.lepidogenys","Exposed","2015/2017",0.282394857362305,0.139166708680364,0.419824649689986,"+","Stronger","+",67,16
+"Porites","Pomacentrus.lepidogenys","Exposed","2020",0.706057037685273,0.499397906826289,0.911183749121619,"+","Stronger","+",67,16
+"Porites","Acanthurus.olivaceus","Sheltered","2011",-1.02751183038346,-2.17224660376223,0.147980545755331,"n","Stable","n",27,5
+"Porites","Acanthurus.olivaceus","Sheltered","2015/2017",-1.20407015427066,-2.57963006384743,0.0730474273552915,"n","Stable","n",27,5
+"Porites","Acanthurus.olivaceus","Sheltered","2020",-1.15914084062714,-2.7914711981303,0.18880289299841,"n","Stable","n",27,5
+"Porites","Acanthurus.olivaceus","Oblique","2011",-0.319060911178733,-1.43557390328843,0.854662592824184,"n","Stronger","-",18,3
+"Porites","Acanthurus.olivaceus","Oblique","2015/2017",-0.15547143969156,-1.33642547601365,1.04919366254954,"n","Stronger","-",18,3
+"Porites","Acanthurus.olivaceus","Oblique","2020",-1.93259424320337,-3.81908385549585,-0.0466863373817432,"-","Stronger","-",18,3
+"Porites","Acanthurus.olivaceus","Exposed","2011",-0.450768031331122,-1.13985646814058,0.285062864363169,"n","Bounce back","n + n",42,3
+"Porites","Acanthurus.olivaceus","Exposed","2015/2017",0.634602276012013,0.306155015545073,0.944658793959206,"+","Bounce back","n + n",42,3
+"Porites","Acanthurus.olivaceus","Exposed","2020",0.217460692058165,-0.228265222505343,0.657745462591265,"n","Bounce back","n + n",42,3
+"Porites","Acanthurus.nigrofuscus","Lagoon","2011",-0.348051865173586,-1.25120123648145,0.538151958926903,"n","Bounce back","n - n",19,4
+"Porites","Acanthurus.nigrofuscus","Lagoon","2015/2017",-1.08631222401358,-1.81980615808696,-0.388338746359175,"-","Bounce back","n - n",19,4
+"Porites","Acanthurus.nigrofuscus","Lagoon","2020",0.677769820808042,-0.361326455321432,1.69856722065513,"n","Bounce back","n - n",19,4
+"Porites","Acanthurus.nigrofuscus","Sheltered","2011",0.117408494910416,-0.487991908170443,0.731020142821535,"n","Stable","n",71,17
+"Porites","Acanthurus.nigrofuscus","Sheltered","2015/2017",0.110373723982007,-0.127221029979751,0.373689792859125,"n","Stable","n",71,17
+"Porites","Acanthurus.nigrofuscus","Sheltered","2020",-0.358958501072307,-0.83354737188165,0.0702311096780477,"n","Stable","n",71,17
+"Porites","Acanthurus.nigrofuscus","Oblique","2011",0.198254481086345,-0.348678551789021,0.734054470197066,"n","Stronger","+",58,8
+"Porites","Acanthurus.nigrofuscus","Oblique","2015/2017",0.356530345204411,0.137065954823811,0.580032558704659,"+","Stronger","+",58,8
+"Porites","Acanthurus.nigrofuscus","Oblique","2020",0.543654014633177,0.0707541303082735,1.00940259504046,"+","Stronger","+",58,8
+"Porites","Acanthurus.nigrofuscus","Exposed","2011",-0.301290371454677,-0.498206461914833,-0.112524701110033,"-","Weaker","-",73,18
+"Porites","Acanthurus.nigrofuscus","Exposed","2015/2017",0.0177904813965711,-0.172163462509104,0.219275939761474,"n","Weaker","-",73,18
+"Porites","Acanthurus.nigrofuscus","Exposed","2020",0.0638178760060513,-0.202209203481061,0.33121942493699,"n","Weaker","-",73,18
+"Porites","Ctenochaetus.striatus","Lagoon","2011",-0.397693976369205,-0.97453023766866,0.130808597958662,"n","Stronger","-",48,10
+"Porites","Ctenochaetus.striatus","Lagoon","2015/2017",-0.0745956291104491,-0.408649663084248,0.257185995205759,"n","Stronger","-",48,10
+"Porites","Ctenochaetus.striatus","Lagoon","2020",-0.350357640392569,-0.656644191043483,-0.0520342248813677,"-","Stronger","-",48,10
+"Porites","Ctenochaetus.striatus","Sheltered","2011",0.525882798569762,0.0181182962215871,1.01774712956501,"+","Weaker","+",78,21
+"Porites","Ctenochaetus.striatus","Sheltered","2015/2017",0.378008208803544,0.19585190415188,0.568890790491423,"+","Weaker","+",78,21
+"Porites","Ctenochaetus.striatus","Sheltered","2020",0.169256456403548,-0.0317831087288596,0.369731236317648,"n","Weaker","+",78,21
+"Porites","Ctenochaetus.striatus","Oblique","2011",0.649413325114303,0.379958902380622,0.918479438734494,"+","Weaker","+",61,11
+"Porites","Ctenochaetus.striatus","Oblique","2015/2017",0.110934310996608,-0.0410262412017346,0.277232716909111,"n","Weaker","+",61,11
+"Porites","Ctenochaetus.striatus","Oblique","2020",0.308625749565786,-0.0712275633547961,0.685146516381565,"n","Weaker","+",61,11
+"Porites","Ctenochaetus.striatus","Exposed","2011",-0.0220653478505443,-0.202301686195824,0.174073833878538,"n","Stronger","-",80,20
+"Porites","Ctenochaetus.striatus","Exposed","2015/2017",-0.0527168658393561,-0.258805898015112,0.159112963613325,"n","Stronger","-",80,20
+"Porites","Ctenochaetus.striatus","Exposed","2020",-0.475238286151425,-0.686533942642541,-0.268572310772242,"-","Stronger","-",80,20
+"Porites","Naso.unicornis","Sheltered","2011",-0.323315587198716,-1.51237424051472,0.990315590659748,"n","Stable","n",16,5
+"Porites","Naso.unicornis","Sheltered","2015/2017",-0.307395656255653,-1.65733015605926,1.11745512484491,"n","Stable","n",16,5
+"Porites","Naso.unicornis","Sheltered","2020",-0.24488759808567,-1.6108439422367,0.93164669393795,"n","Stable","n",16,5
+"Porites","Naso.unicornis","Oblique","2011",0.177221511512589,-0.631080344780457,0.927948558778439,"n","Stronger","+",33,6
+"Porites","Naso.unicornis","Oblique","2015/2017",0.0390283781806447,-0.592077757404923,0.682805668777917,"n","Stronger","+",33,6
+"Porites","Naso.unicornis","Oblique","2020",1.30149823736593,0.33646221246272,2.24786968496153,"+","Stronger","+",33,6
+"Porites","Naso.unicornis","Exposed","2011",-0.334373162851628,-0.688151746156677,0.0341294923712212,"n","Stable","n",48,10
+"Porites","Naso.unicornis","Exposed","2015/2017",0.259839063806667,-0.309110965129094,0.900286725581282,"n","Stable","n",48,10
+"Porites","Naso.unicornis","Exposed","2020",0.451254003396636,-0.612806151449945,1.44835532781985,"n","Stable","n",48,10
+"Porites","Siganus.doliatus","Lagoon","2011",-0.0971602371907417,-0.771648758316019,0.600070923979047,"n","Stable","n",36,7
+"Porites","Siganus.doliatus","Lagoon","2015/2017",-0.266608102766196,-0.657411827921408,0.0950335284649668,"n","Stable","n",36,7
+"Porites","Siganus.doliatus","Lagoon","2020",-0.175309201677664,-1.01297140244128,0.82134393564877,"n","Stable","n",36,7
+"Porites","Siganus.doliatus","Sheltered","2011",-0.0125216669813243,-0.755141647720961,0.702905326358405,"n","Stable","n",71,15
+"Porites","Siganus.doliatus","Sheltered","2015/2017",-0.122421307519437,-0.349972596872874,0.116688398619488,"n","Stable","n",71,15
+"Porites","Siganus.doliatus","Sheltered","2020",-0.0641751331357093,-0.380764742513179,0.225674573887318,"n","Stable","n",71,15
+"Porites","Siganus.doliatus","Oblique","2011",0.0403696485087993,-0.360941916657566,0.480139410029551,"n","Stable","n",48,9
+"Porites","Siganus.doliatus","Oblique","2015/2017",0.0789124238596527,-0.295075888066833,0.443020965896551,"n","Stable","n",48,9
+"Porites","Siganus.doliatus","Oblique","2020",0.378390439912034,-0.665465888307494,1.365126083669,"n","Stable","n",48,9
+"Porites","Siganus.doliatus","Exposed","2011",0.0358752635696375,-0.289600856565812,0.351467707611505,"n","Stable","n",59,14
+"Porites","Siganus.doliatus","Exposed","2015/2017",-0.213680733452773,-0.68214963861152,0.231630623261765,"n","Stable","n",59,14
+"Porites","Siganus.doliatus","Exposed","2020",0.0620435761989853,-0.397887515278626,0.515259842352066,"n","Stable","n",59,14
+"Porites","Centropyge.bicolor","Lagoon","2011",-0.81427515646462,-1.83741871895451,0.209842921640075,"n","Stable","n",18,4
+"Porites","Centropyge.bicolor","Lagoon","2015/2017",-0.84452703580751,-1.79956169936639,0.0580831854768107,"n","Stable","n",18,4
+"Porites","Centropyge.bicolor","Lagoon","2020",-0.809111038878129,-2.07859596649286,0.407424536774613,"n","Stable","n",18,4
+"Porites","Centropyge.bicolor","Sheltered","2011",-0.482195171919895,-1.42650762769858,0.551175102230559,"n","Stable","n",52,13
+"Porites","Centropyge.bicolor","Sheltered","2015/2017",-0.0258923336372738,-0.832318524600964,0.827724392145683,"n","Stable","n",52,13
+"Porites","Centropyge.bicolor","Sheltered","2020",-0.739514411242721,-1.98609481079046,0.429735745358585,"n","Stable","n",52,13
+"Porites","Centropyge.bicolor","Oblique","2011",0.0749407060871852,-0.220197719634598,0.348480535592557,"n","Stable","n",52,14
+"Porites","Centropyge.bicolor","Oblique","2015/2017",0.233318812434999,-0.121482316654863,0.573369856179397,"n","Stable","n",52,14
+"Porites","Centropyge.bicolor","Oblique","2020",0.258125142630314,-0.292921663040715,0.83521340064874,"n","Stable","n",52,14
+"Porites","Centropyge.bicolor","Exposed","2011",-0.030625809210018,-0.327891007595895,0.27090616752389,"n","Stronger","-",56,10
+"Porites","Centropyge.bicolor","Exposed","2015/2017",-0.358205245470193,-0.818004800129671,0.0780596192772123,"n","Stronger","-",56,10
+"Porites","Centropyge.bicolor","Exposed","2020",-0.656269728021838,-1.09393735022695,-0.241247163676803,"-","Stronger","-",56,10
+"Porites","Chlorurus.microrhinos","Lagoon","2011",1.00208353249052,0.0389978024790025,1.93543367523893,"+","Stable","+",26,4
+"Porites","Chlorurus.microrhinos","Lagoon","2015/2017",0.991832667530404,0.482366204794886,1.52600349406875,"+","Stable","+",26,4
+"Porites","Chlorurus.microrhinos","Lagoon","2020",0.921965008726101,0.279673970958925,1.62673273746032,"+","Stable","+",26,4
+"Porites","Chlorurus.microrhinos","Oblique","2011",-0.118096698348023,-0.973894255786774,0.750474216594739,"n","Stronger","-",30,2
+"Porites","Chlorurus.microrhinos","Oblique","2015/2017",0.13329334123472,-0.489738541504096,0.790418696413042,"n","Stronger","-",30,2
+"Porites","Chlorurus.microrhinos","Oblique","2020",-1.30359216968198,-2.29680909157094,-0.334102563779766,"-","Stronger","-",30,2
+"Porites","Chlorurus.microrhinos","Exposed","2011",-0.359988839833647,-0.878473206447779,0.182004274233975,"n","Stable","n",38,6
+"Porites","Chlorurus.microrhinos","Exposed","2015/2017",0.278278424793177,-0.303707335726358,0.897063199544391,"n","Stable","n",38,6
+"Porites","Chlorurus.microrhinos","Exposed","2020",0.316355875268204,-0.241417690273806,0.865083686008802,"n","Stable","n",38,6
+"Porites","Chlorurus.spilurus","Lagoon","2011",0.186831161370965,-0.481917147242484,0.93187048495281,"n","Bounce back","n + n",32,7
+"Porites","Chlorurus.spilurus","Lagoon","2015/2017",0.686251313195533,0.113059972617236,1.2534121937133,"+","Bounce back","n + n",32,7
+"Porites","Chlorurus.spilurus","Lagoon","2020",0.420588274624743,-0.285719648074519,1.08266904807442,"n","Bounce back","n + n",32,7
+"Porites","Chlorurus.spilurus","Sheltered","2011",0.0370743638761163,-0.782812299737998,0.829193540861297,"n","Stable","n",38,8
+"Porites","Chlorurus.spilurus","Sheltered","2015/2017",0.264629282710373,-0.112001385725875,0.656144043603803,"n","Stable","n",38,8
+"Porites","Chlorurus.spilurus","Sheltered","2020",-0.158524085481364,-0.748137825047479,0.414025791887298,"n","Stable","n",38,8
+"Porites","Chlorurus.spilurus","Oblique","2011",0.171810279582803,-0.168024038862654,0.527066387622313,"n","Bounce back","n + n",46,10
+"Porites","Chlorurus.spilurus","Oblique","2015/2017",0.566209056737344,0.0748777770468791,1.06796110979946,"+","Bounce back","n + n",46,10
+"Porites","Chlorurus.spilurus","Oblique","2020",-0.0596888758178683,-1.06519707272457,0.940090535484728,"n","Bounce back","n + n",46,10
+"Porites","Chlorurus.spilurus","Exposed","2011",-0.231828039678158,-0.639416349181602,0.186314778993506,"n","Bounce back","n - n",56,11
+"Porites","Chlorurus.spilurus","Exposed","2015/2017",-0.47511134559344,-0.917284917023039,-0.00674425947704549,"-","Bounce back","n - n",56,11
+"Porites","Chlorurus.spilurus","Exposed","2020",-0.167377293388587,-0.722412456762981,0.438602159541233,"n","Bounce back","n - n",56,11
+"Porites","Scarus.altipinnis","Lagoon","2011",-0.044763808744102,-0.575218405152327,0.457511820696027,"n","Stable","n",29,6
+"Porites","Scarus.altipinnis","Lagoon","2015/2017",0.364102349703879,-0.071034050478147,0.793430337122345,"n","Stable","n",29,6
+"Porites","Scarus.altipinnis","Lagoon","2020",-0.0712104611465453,-0.521554380034218,0.39358950585347,"n","Stable","n",29,6
+"Porites","Scarus.altipinnis","Sheltered","2011",0.547664444916137,-0.512304973217908,1.60104084281897,"n","Stronger","+",16,3
+"Porites","Scarus.altipinnis","Sheltered","2015/2017",0.880245670305233,0.00683246716201324,1.89818579830143,"+","Stronger","+",16,3
+"Porites","Scarus.altipinnis","Sheltered","2020",1.667538276575,0.492333226367975,2.77269834436265,"+","Stronger","+",16,3
+"Porites","Scarus.altipinnis","Oblique","2011",-0.23834719746044,-1.45262401404329,0.960338433009149,"n","Stable","n",15,3
+"Porites","Scarus.altipinnis","Oblique","2015/2017",-0.0538151748320045,-1.31082961722966,1.17417869551761,"n","Stable","n",15,3
+"Porites","Scarus.altipinnis","Oblique","2020",-1.34914068164043,-3.16078083847958,0.669046111232433,"n","Stable","n",15,3
+"Porites","Scarus.altipinnis","Exposed","2011",0.650570927394844,0.275386476729068,0.986764026404984,"+","Weaker","+",30,6
+"Porites","Scarus.altipinnis","Exposed","2015/2017",0.00416596643669835,-0.784086784254086,0.792506245256309,"n","Weaker","+",30,6
+"Porites","Scarus.altipinnis","Exposed","2020",-0.333019426227576,-1.23688828230411,0.604485683228688,"n","Weaker","+",30,6
+"Porites","Scarus.niger","Lagoon","2011",-0.613796053482784,-1.33175743057069,0.114788773782379,"n","Stable","n",39,4
+"Porites","Scarus.niger","Lagoon","2015/2017",-0.348018564303296,-0.750878751925427,0.0564714593205053,"n","Stable","n",39,4
+"Porites","Scarus.niger","Lagoon","2020",-0.330460310339582,-0.937351171670286,0.301249830975507,"n","Stable","n",39,4
+"Porites","Scarus.niger","Sheltered","2011",0.695982785632401,-0.151469742052598,1.60442429263699,"n","Bounce back","n + n",37,7
+"Porites","Scarus.niger","Sheltered","2015/2017",0.502391515576842,0.0781618022030273,0.899277593583918,"+","Bounce back","n + n",37,7
+"Porites","Scarus.niger","Sheltered","2020",0.376994482764185,-0.151662910752691,0.927384143492588,"n","Bounce back","n + n",37,7
+"Porites","Scarus.niger","Oblique","2011",0.174822355242924,-0.495568575130278,0.833104639483849,"n","Stable","n",44,5
+"Porites","Scarus.niger","Oblique","2015/2017",-0.126766374352121,-0.448974429178861,0.209378930572768,"n","Stable","n",44,5
+"Porites","Scarus.niger","Oblique","2020",-0.345616455370868,-1.25271132324519,0.644670233295528,"n","Stable","n",44,5
+"Porites","Scarus.niger","Exposed","2011",-0.368705859815022,-0.66350198426619,-0.0794820736526844,"-","Weaker","-",69,11
+"Porites","Scarus.niger","Exposed","2015/2017",0.40707373147338,0.0767922000675867,0.742834291204417,"+","Weaker","-",69,11
+"Porites","Scarus.niger","Exposed","2020",0.286913475765313,-0.177436093592632,0.742135496185483,"n","Weaker","-",69,11
+"Porites","Scarus.psittacus","Lagoon","2011",0.0570866904786363,-1.18676353863492,1.29829313814774,"n","Stable","n",5,1
+"Porites","Scarus.psittacus","Lagoon","2015/2017",0.389416042813894,-1.10967506580951,1.76998732644097,"n","Stable","n",5,1
+"Porites","Scarus.psittacus","Lagoon","2020",-1.07373447214398,-2.83335187747878,0.49406999565673,"n","Stable","n",5,1
+"Porites","Scarus.psittacus","Sheltered","2011",-1.42249853098638,-2.90683447271613,0.0451900066476014,"n","Stronger","-",15,5
+"Porites","Scarus.psittacus","Sheltered","2015/2017",-1.83433205053452,-3.5537552506988,-0.106839549728349,"-","Stronger","-",15,5
+"Porites","Scarus.psittacus","Sheltered","2020",-2.41919437127357,-4.45407945091591,-0.374140277679885,"-","Stronger","-",15,5
+"Porites","Scarus.psittacus","Oblique","2011",-0.810187344109407,-1.60104888822855,-0.0289519749288729,"-","Weaker","-",22,4
+"Porites","Scarus.psittacus","Oblique","2015/2017",-0.023637839938057,-0.556712753922909,0.523871845596432,"n","Weaker","-",22,4
+"Porites","Scarus.psittacus","Oblique","2020",-0.794246620042923,-1.99693114213551,0.382437884437877,"n","Weaker","-",22,4
+"Porites","Scarus.psittacus","Exposed","2011",-0.333023394578197,-0.939078525204422,0.24283602978204,"n","Stronger","-",29,3
+"Porites","Scarus.psittacus","Exposed","2015/2017",-0.144061074280086,-0.864609949863308,0.561790309548599,"n","Stronger","-",29,3
+"Porites","Scarus.psittacus","Exposed","2020",-1.94266017176076,-3.22786069927332,-0.806410710006844,"-","Stronger","-",29,3
+"Porites","Cephalopholis.cyanostigma","Lagoon","2011",-0.171763496406223,-0.908194708292058,0.552012447443076,"n","Stable","n",33,6
+"Porites","Cephalopholis.cyanostigma","Lagoon","2015/2017",0.436687123629553,-0.0601331654064836,0.898485049801252,"n","Stable","n",33,6
+"Porites","Cephalopholis.cyanostigma","Lagoon","2020",0.0281416598677134,-0.601314019563461,0.684453541477865,"n","Stable","n",33,6
+"Porites","Cephalopholis.cyanostigma","Sheltered","2011",-0.00604985231460467,-0.86863575179575,0.824304123695867,"n","Stronger","+",37,5
+"Porites","Cephalopholis.cyanostigma","Sheltered","2015/2017",0.335783795628411,-0.00264123371761116,0.671057283691596,"n","Stronger","+",37,5
+"Porites","Cephalopholis.cyanostigma","Sheltered","2020",0.592505485284525,0.171927818824543,0.992191012321513,"+","Stronger","+",37,5
+"Porites","Cephalopholis.cyanostigma","Oblique","2011",0.613989290546085,-0.0293456927860802,1.26415734478195,"n","Bounce back","n + n",24,5
+"Porites","Cephalopholis.cyanostigma","Oblique","2015/2017",0.743222885907509,0.078735094465145,1.43872168543345,"+","Bounce back","n + n",24,5
+"Porites","Cephalopholis.cyanostigma","Oblique","2020",1.23810117938564,-0.111326479878244,2.51045261828665,"n","Bounce back","n + n",24,5
+"Porites","Cephalopholis.cyanostigma","Exposed","2011",0.341735625931806,-0.00795891535926785,0.694498035320294,"n","Stronger","+",49,6
+"Porites","Cephalopholis.cyanostigma","Exposed","2015/2017",0.410419349595148,-0.0593380348714163,0.925751260076595,"n","Stronger","+",49,6
+"Porites","Cephalopholis.cyanostigma","Exposed","2020",0.738788456044012,0.157545701640288,1.33693697746008,"+","Stronger","+",49,6
+"Porites","Plectropomus.leopardus","Lagoon","2011",-0.560272747442878,-1.2326985652287,0.126606206742167,"n","Bounce back","n - n",30,8
+"Porites","Plectropomus.leopardus","Lagoon","2015/2017",-0.553696764037121,-1.06825636137998,-0.0355605735998097,"-","Bounce back","n - n",30,8
+"Porites","Plectropomus.leopardus","Lagoon","2020",-0.103978765493684,-0.863588711865418,0.605688564012723,"n","Bounce back","n - n",30,8
+"Porites","Plectropomus.leopardus","Sheltered","2011",-0.207458055451746,-1.09429672069564,0.631007234173808,"n","Stable","n",52,11
+"Porites","Plectropomus.leopardus","Sheltered","2015/2017",0.015111108437283,-0.378011798998529,0.469551211902456,"n","Stable","n",52,11
+"Porites","Plectropomus.leopardus","Sheltered","2020",-0.105410652136753,-0.571585822911175,0.324484880566729,"n","Stable","n",52,11
+"Porites","Plectropomus.leopardus","Oblique","2011",-0.0285337525510706,-0.60561040795335,0.555095150397733,"n","Stable","n",39,9
+"Porites","Plectropomus.leopardus","Oblique","2015/2017",0.192182575549348,-0.276436264425058,0.642487796687988,"n","Stable","n",39,9
+"Porites","Plectropomus.leopardus","Oblique","2020",0.869125170516115,-0.14907637669296,1.80508309915035,"n","Stable","n",39,9
+"Porites","Plectropomus.leopardus","Exposed","2011",-0.233105627065614,-0.616196811448958,0.149986816557544,"n","Stable","n",64,13
+"Porites","Plectropomus.leopardus","Exposed","2015/2017",0.0973065636820307,-0.321398128684166,0.508294240412908,"n","Stable","n",64,13
+"Porites","Plectropomus.leopardus","Exposed","2020",-0.116200765574919,-0.638821261915382,0.383871372575754,"n","Stable","n",64,13
+"Porites","Diagramma.pictum","Lagoon","2011",1.83032059702693,0.998153603523861,2.73826828585447,"+","Weaker","+",12,1
+"Porites","Diagramma.pictum","Lagoon","2015/2017",1.39272094909526,0.648253857661331,2.075262163725,"+","Weaker","+",12,1
+"Porites","Diagramma.pictum","Lagoon","2020",0.337323167517031,-0.719325656324145,1.33678360335003,"n","Weaker","+",12,1
+"Porites","Diagramma.pictum","Sheltered","2011",-0.119160676292378,-1.19098991314985,0.966411551194881,"n","Stable","n",8,1
+"Porites","Diagramma.pictum","Sheltered","2015/2017",-0.0819103682696106,-1.05388436997285,0.839902813035678,"n","Stable","n",8,1
+"Porites","Diagramma.pictum","Sheltered","2020",0.360698712878896,-0.344547291888205,1.06448457495495,"n","Stable","n",8,1
+"Porites","Plectorhinchus.chrysotaenia","Oblique","2011",0.58225197384493,-0.470212175832913,1.78589337730219,"n","Stable","n",5,1
+"Porites","Plectorhinchus.chrysotaenia","Oblique","2015/2017",0.427141876065141,-0.928746114557796,1.90873448860534,"n","Stable","n",5,1
+"Porites","Plectorhinchus.chrysotaenia","Oblique","2020",0.474619527911123,-1.35563728128293,2.47186980375494,"n","Stable","n",5,1
+"Porites","Plectorhinchus.chrysotaenia","Exposed","2011",0.088006528571928,-1.03465515652613,1.08674700029428,"n","Stable","n",7,1
+"Porites","Plectorhinchus.chrysotaenia","Exposed","2015/2017",0.162867561183896,-1.25817275198763,1.65738068686748,"n","Stable","n",7,1
+"Porites","Plectorhinchus.chrysotaenia","Exposed","2020",0.0017076997082749,-1.58227239194019,1.54294371716607,"n","Stable","n",7,1
+"Porites","Lutjanus.carponotatus","Lagoon","2011",0.356870895951234,-0.189238681161214,0.902479323030775,"n","Stable","n",23,6
+"Porites","Lutjanus.carponotatus","Lagoon","2015/2017",0.238409753243078,-0.357553444529628,0.890818967201284,"n","Stable","n",23,6
+"Porites","Lutjanus.carponotatus","Lagoon","2020",-0.669076328584849,-1.7490052288598,0.315247997772076,"n","Stable","n",23,6
+"Porites","Lutjanus.carponotatus","Sheltered","2011",-0.285009185101586,-1.27278400329924,0.700070397248169,"n","Stable","n",20,4
+"Porites","Lutjanus.carponotatus","Sheltered","2015/2017",-0.214662457681492,-0.98385686925991,0.543844911457398,"n","Stable","n",20,4
+"Porites","Lutjanus.carponotatus","Sheltered","2020",0.438289517368425,-0.0959528566672816,0.919003818165834,"n","Stable","n",20,4
+"Porites","Lutjanus.carponotatus","Oblique","2011",-0.161624376029695,-1.01565313257419,0.709597753446417,"n","Stable","n",25,3
+"Porites","Lutjanus.carponotatus","Oblique","2015/2017",-0.408776513512611,-1.09742666391415,0.3011621828133,"n","Stable","n",25,3
+"Porites","Lutjanus.carponotatus","Oblique","2020",0.0166344051556675,-1.5795816744115,1.67978902685786,"n","Stable","n",25,3
+"Porites","Lutjanus.carponotatus","Exposed","2011",0.425071817201249,0.0742305823879406,0.772402735064929,"+","Weaker","+",39,6
+"Porites","Lutjanus.carponotatus","Exposed","2015/2017",0.249336182593617,-0.369641450843289,0.916356532439181,"n","Weaker","+",39,6
+"Porites","Lutjanus.carponotatus","Exposed","2020",0.56162821345476,-0.280399210691428,1.44338485245328,"n","Weaker","+",39,6
+"Porites","Scolopsis.bilineata","Lagoon","2011",0.247312328013317,-0.311312696879213,0.765625033178225,"n","Stable","n",33,6
+"Porites","Scolopsis.bilineata","Lagoon","2015/2017",-0.38276401539572,-0.908526656368451,0.0838896216461649,"n","Stable","n",33,6
+"Porites","Scolopsis.bilineata","Lagoon","2020",-0.0357877904799476,-0.752415583621996,0.62264134804218,"n","Stable","n",33,6
+"Porites","Scolopsis.bilineata","Sheltered","2011",0.307072834213626,-0.371256880917031,0.983497155666896,"n","Stronger","+",60,13
+"Porites","Scolopsis.bilineata","Sheltered","2015/2017",0.190410184608404,-0.108461702594013,0.491940881838161,"n","Stronger","+",60,13
+"Porites","Scolopsis.bilineata","Sheltered","2020",0.440107773619574,0.124775157986164,0.756920078448275,"+","Stronger","+",60,13
+"Porites","Scolopsis.bilineata","Oblique","2011",-0.285923232278681,-0.638743968459949,0.0977407763201654,"n","Stronger","-",61,15
+"Porites","Scolopsis.bilineata","Oblique","2015/2017",0.0385532327346061,-0.261580809138707,0.320666844052823,"n","Stronger","-",61,15
+"Porites","Scolopsis.bilineata","Oblique","2020",-0.857904256994537,-1.51913137937879,-0.21738590052189,"-","Stronger","-",61,15
+"Porites","Scolopsis.bilineata","Exposed","2011",0.0471483067995716,-0.194845094242396,0.268884753187763,"n","Stable","n",72,17
+"Porites","Scolopsis.bilineata","Exposed","2015/2017",0.153350257608879,-0.167360575633495,0.47899295860401,"n","Stable","n",72,17
+"Porites","Scolopsis.bilineata","Exposed","2020",0.322795802530189,-0.0551797271760961,0.698973509273628,"n","Stable","n",72,17
+"Porites","Chaetodon.kleinii","Sheltered","2011",-1.60968394386394,-2.77240365245046,-0.412822741728405,"-","Stable","-",34,6
+"Porites","Chaetodon.kleinii","Sheltered","2015/2017",-2.1332975738111,-3.40238431741212,-0.881348437482472,"-","Stable","-",34,6
+"Porites","Chaetodon.kleinii","Sheltered","2020",-2.0046226731405,-3.55619364063233,-0.526219611830925,"-","Stable","-",34,6
+"Porites","Chaetodon.kleinii","Oblique","2011",-0.498760938086616,-1.18048151598907,0.224737956289232,"n","Stable","n",18,1
+"Porites","Chaetodon.kleinii","Oblique","2015/2017",-0.806157547634396,-1.9222551183491,0.430512409053108,"n","Stable","n",18,1
+"Porites","Chaetodon.kleinii","Oblique","2020",0.473672138725317,-1.25745341004384,2.1366466222143,"n","Stable","n",18,1
+"Porites","Chaetodon.kleinii","Exposed","2011",0.351231506211686,-0.0552463198708892,0.735850005985014,"n","Stable","n",24,2
+"Porites","Chaetodon.kleinii","Exposed","2015/2017",0.000983532213777229,-0.819692953519706,0.813825750626023,"n","Stable","n",24,2
+"Porites","Chaetodon.kleinii","Exposed","2020",-0.189515094320724,-1.53366245268461,1.34092060350645,"n","Stable","n",24,2
+"Porites","Chaetodon.lunulatus","Lagoon","2011",-0.634718680984836,-1.29340680278096,0.0877752507352625,"n","Stable","n",34,9
+"Porites","Chaetodon.lunulatus","Lagoon","2015/2017",0.0199374814981496,-0.433046771435045,0.452619912635726,"n","Stable","n",34,9
+"Porites","Chaetodon.lunulatus","Lagoon","2020",-0.0336016857333469,-0.502026876054742,0.437574923617376,"n","Stable","n",34,9
+"Porites","Chaetodon.lunulatus","Sheltered","2011",0.515517624735679,-0.251782561104392,1.31962307947913,"n","Stable","n",38,10
+"Porites","Chaetodon.lunulatus","Sheltered","2015/2017",0.225658103603143,-0.0756287376519822,0.562743187799015,"n","Stable","n",38,10
+"Porites","Chaetodon.lunulatus","Sheltered","2020",-0.0378929072970763,-0.410754922594833,0.348978258283751,"n","Stable","n",38,10
+"Porites","Chaetodon.lunulatus","Oblique","2011",0.113900438569283,-0.263500427359531,0.480328193450191,"n","Stable","n",38,6
+"Porites","Chaetodon.lunulatus","Oblique","2015/2017",0.23593753591333,-0.293244006819009,0.780203253732111,"n","Stable","n",38,6
+"Porites","Chaetodon.lunulatus","Oblique","2020",0.0249244439396722,-0.910893429773921,0.970815083328716,"n","Stable","n",38,6
+"Porites","Chaetodon.lunulatus","Exposed","2011",0.277975082974538,0.0273367556617359,0.532903471633517,"+","Weaker","+",31,1
+"Porites","Chaetodon.lunulatus","Exposed","2015/2017",0.300108336058766,-0.297377718812299,0.90667996185465,"n","Weaker","+",31,1
+"Porites","Chaetodon.lunulatus","Exposed","2020",1.04694558393986,-0.438309093089316,2.56851812016757,"n","Weaker","+",31,1
+"Porites","Chaetodon.vagabundus","Lagoon","2011",-0.327376053276259,-1.16270061429469,0.519389734542358,"n","Stable","n",25,2
+"Porites","Chaetodon.vagabundus","Lagoon","2015/2017",-0.20944862779047,-0.784819758301353,0.299499246799215,"n","Stable","n",25,2
+"Porites","Chaetodon.vagabundus","Lagoon","2020",-0.376519842044411,-1.15876211001148,0.430403626933867,"n","Stable","n",25,2
+"Porites","Chaetodon.vagabundus","Sheltered","2011",0.398808473308998,-0.379225860034808,1.13640731577937,"n","Stable","n",55,13
+"Porites","Chaetodon.vagabundus","Sheltered","2015/2017",0.00448945582513923,-0.290095841357413,0.285011361015734,"n","Stable","n",55,13
+"Porites","Chaetodon.vagabundus","Sheltered","2020",0.217348540115408,-0.00221971395592391,0.431163916507899,"n","Stable","n",55,13
+"Porites","Chaetodon.vagabundus","Oblique","2011",-0.0827965479016171,-0.642441968884441,0.480416657736214,"n","Stable","n",36,8
+"Porites","Chaetodon.vagabundus","Oblique","2015/2017",-0.154999736383286,-0.615840541518878,0.316411642244532,"n","Stable","n",36,8
+"Porites","Chaetodon.vagabundus","Oblique","2020",-0.481979785029105,-1.3443694245658,0.363709385915513,"n","Stable","n",36,8
+"Porites","Chaetodon.vagabundus","Exposed","2011",-0.388976803068707,-0.848872353049273,0.0550680960802765,"n","Stable","n",39,6
+"Porites","Chaetodon.vagabundus","Exposed","2015/2017",-0.47765862564781,-1.09325120129785,0.137837381350948,"n","Stable","n",39,6
+"Porites","Chaetodon.vagabundus","Exposed","2020",0.376877476525459,-0.380766723360239,1.1172474962309,"n","Stable","n",39,6
+"Porites","Cheilinus.fasciatus","Lagoon","2011",0.0666637445774419,-0.376658641906374,0.510031513742206,"n","Stronger","+",44,10
+"Porites","Cheilinus.fasciatus","Lagoon","2015/2017",0.306244928172164,-0.0993030154674841,0.715252709177008,"n","Stronger","+",44,10
+"Porites","Cheilinus.fasciatus","Lagoon","2020",0.379707309350323,0.00065832759071327,0.780122607094199,"+","Stronger","+",44,10
+"Porites","Cheilinus.fasciatus","Sheltered","2011",-0.0422764842486452,-0.953610676583764,0.844648852505372,"n","Stable","n",33,5
+"Porites","Cheilinus.fasciatus","Sheltered","2015/2017",-0.0105169510361182,-0.71190383248225,0.654845335152459,"n","Stable","n",33,5
+"Porites","Cheilinus.fasciatus","Sheltered","2020",0.413149534579184,-0.00347884052649761,0.805477904754582,"n","Stable","n",33,5
+"Porites","Cheilinus.fasciatus","Oblique","2011",0.466749424388169,-0.161648851724294,1.09436534549565,"n","Stable","n",32,6
+"Porites","Cheilinus.fasciatus","Oblique","2015/2017",0.501167241858015,-0.0933875372558077,1.04024450371395,"n","Stable","n",32,6
+"Porites","Cheilinus.fasciatus","Oblique","2020",0.631745313902418,-0.466912273884816,1.68088845535544,"n","Stable","n",32,6
+"Porites","Cheilinus.fasciatus","Exposed","2011",-0.529791967853176,-1.15528264949648,0.0356311649794065,"n","Stable","n",38,5
+"Porites","Cheilinus.fasciatus","Exposed","2015/2017",-0.156561003971497,-0.707695920456956,0.415867459715912,"n","Stable","n",38,5
+"Porites","Cheilinus.fasciatus","Exposed","2020",-0.105840999470133,-0.960595912427721,0.813273981934287,"n","Stable","n",38,5
+"Porites","Coris.batuensis","Lagoon","2011",-0.647876253830372,-1.39618669201991,0.172549653526403,"n","Stable","n",30,6
+"Porites","Coris.batuensis","Lagoon","2015/2017",-0.223918483998353,-0.684144956076125,0.220304161293825,"n","Stable","n",30,6
+"Porites","Coris.batuensis","Lagoon","2020",-0.299064928837789,-0.875389787707491,0.25754490500924,"n","Stable","n",30,6
+"Porites","Coris.batuensis","Sheltered","2011",-0.0784094631736793,-0.926471957527951,0.776976548239872,"n","Stable","n",60,10
+"Porites","Coris.batuensis","Sheltered","2015/2017",-0.439621905151916,-1.15708499235359,0.41817541373382,"n","Stable","n",60,10
+"Porites","Coris.batuensis","Sheltered","2020",-0.34185341578021,-0.865095030764905,0.146700393446054,"n","Stable","n",60,10
+"Porites","Coris.batuensis","Oblique","2011",-0.181306618757866,-0.667419374816859,0.33152865655677,"n","Stable","n",36,7
+"Porites","Coris.batuensis","Oblique","2015/2017",0.0779050365913629,-0.246998715668212,0.400285333441502,"n","Stable","n",36,7
+"Porites","Coris.batuensis","Oblique","2020",-0.636052165787986,-1.33957445369572,0.115935772638636,"n","Stable","n",36,7
+"Porites","Coris.batuensis","Exposed","2011",-0.204216772223679,-0.499531740909674,0.0984832590752376,"n","Stable","n",49,12
+"Porites","Coris.batuensis","Exposed","2015/2017",-0.329127246182019,-0.688866698065283,0.0196847861215019,"n","Stable","n",49,12
+"Porites","Coris.batuensis","Exposed","2020",0.236841840373243,-0.0880877617581746,0.603512310241172,"n","Stable","n",49,12
+"Porites","Epibulus.insidiator","Lagoon","2011",-0.233786778404241,-1.01973267209286,0.567060849078132,"n","Stable","n",20,4
+"Porites","Epibulus.insidiator","Lagoon","2015/2017",0.0520868280514525,-0.560297472643384,0.705206192700388,"n","Stable","n",20,4
+"Porites","Epibulus.insidiator","Lagoon","2020",0.243537996260846,-0.591426434385198,1.08406255546308,"n","Stable","n",20,4
+"Porites","Epibulus.insidiator","Sheltered","2011",-0.280383931827214,-1.42211570201212,0.829747307127604,"n","Stable","n",19,4
+"Porites","Epibulus.insidiator","Sheltered","2015/2017",-0.0506978935104398,-1.02586209992378,0.85168340544881,"n","Stable","n",19,4
+"Porites","Epibulus.insidiator","Sheltered","2020",-1.03741691209265,-2.68259200339819,0.484078915301637,"n","Stable","n",19,4
+"Porites","Epibulus.insidiator","Oblique","2011",0.650631427822569,-0.263061166877037,1.63218500052506,"n","Stable","n",21,2
+"Porites","Epibulus.insidiator","Oblique","2015/2017",0.694747283594836,-0.0109765934340089,1.44348971718034,"n","Stable","n",21,2
+"Porites","Epibulus.insidiator","Oblique","2020",0.734888255980902,-0.73924898338646,2.30987361891505,"n","Stable","n",21,2
+"Porites","Epibulus.insidiator","Exposed","2011",0.209804403881439,-0.282885937379035,0.655377836590048,"n","Stable","n",39,7
+"Porites","Epibulus.insidiator","Exposed","2015/2017",0.170846223286724,-0.432690710731208,0.806812698713259,"n","Stable","n",39,7
+"Porites","Epibulus.insidiator","Exposed","2020",-0.0644211267485146,-0.960654976930527,0.77281449576509,"n","Stable","n",39,7
+"Porites","Halichoeres.melanurus","Lagoon","2011",-0.401448520647188,-1.04929242941489,0.326627490546571,"n","Bounce back","n - n",42,8
+"Porites","Halichoeres.melanurus","Lagoon","2015/2017",-0.630761597726982,-1.05507167024604,-0.214693747439867,"-","Bounce back","n - n",42,8
+"Porites","Halichoeres.melanurus","Lagoon","2020",-0.419224559537603,-0.952703855225479,0.11533455265544,"n","Bounce back","n - n",42,8
+"Porites","Halichoeres.melanurus","Sheltered","2011",-0.363422692376354,-1.07480913677966,0.340618026157472,"n","Stable","n",72,20
+"Porites","Halichoeres.melanurus","Sheltered","2015/2017",0.106836049179814,-0.215018521223044,0.430554553139359,"n","Stable","n",72,20
+"Porites","Halichoeres.melanurus","Sheltered","2020",-0.24797805835672,-0.651527857698511,0.148863085248195,"n","Stable","n",72,20
+"Porites","Halichoeres.melanurus","Oblique","2011",-0.248805714725443,-0.635112011273463,0.138424475312945,"n","Bounce back","n + n",41,9
+"Porites","Halichoeres.melanurus","Oblique","2015/2017",0.465390002227093,0.100760980575558,0.850663353573509,"+","Bounce back","n + n",41,9
+"Porites","Halichoeres.melanurus","Oblique","2020",0.0016426756280914,-0.88421960148969,0.787383746359183,"n","Bounce back","n + n",41,9
+"Porites","Halichoeres.melanurus","Exposed","2011",-0.220128969739798,-0.580032462023496,0.100012185999162,"n","Stable","n",48,10
+"Porites","Halichoeres.melanurus","Exposed","2015/2017",-0.230840941718646,-0.718707014923041,0.212862333040277,"n","Stable","n",48,10
+"Porites","Halichoeres.melanurus","Exposed","2020",-0.211063822887202,-1.00232120609905,0.471125987437176,"n","Stable","n",48,10
+"Porites","Hemigymnus.melapterus","Lagoon","2011",-0.222562507829063,-0.866618630157632,0.438994206786447,"n","Stable","n",33,6
+"Porites","Hemigymnus.melapterus","Lagoon","2015/2017",0.000955492389001627,-0.504899441799637,0.467764524032191,"n","Stable","n",33,6
+"Porites","Hemigymnus.melapterus","Lagoon","2020",0.0379151069392483,-0.669974242874105,0.716415625984723,"n","Stable","n",33,6
+"Porites","Hemigymnus.melapterus","Sheltered","2011",0.249554681442277,-0.735037820456114,1.24179945575833,"n","Stable","n",20,3
+"Porites","Hemigymnus.melapterus","Sheltered","2015/2017",0.28112930570618,-0.30824202282274,0.824289939793715,"n","Stable","n",20,3
+"Porites","Hemigymnus.melapterus","Sheltered","2020",-0.615953511630839,-2.35390577789201,0.689533341481312,"n","Stable","n",20,3
+"Porites","Hemigymnus.melapterus","Oblique","2011",0.610408294177093,-0.139757926164464,1.32238392751651,"n","Stable","n",18,3
+"Porites","Hemigymnus.melapterus","Oblique","2015/2017",0.496753124123087,-0.323929400684349,1.25589386083354,"n","Stable","n",18,3
+"Porites","Hemigymnus.melapterus","Oblique","2020",1.48332244470818,-0.13189139471217,3.0565373723243,"n","Stable","n",18,3
+"Porites","Hemigymnus.melapterus","Exposed","2011",0.121677882623537,-0.452629956775908,0.689112315282046,"n","Stable","n",20,2
+"Porites","Hemigymnus.melapterus","Exposed","2015/2017",-0.178105304018072,-0.991886964341333,0.616892463661941,"n","Stable","n",20,2
+"Porites","Hemigymnus.melapterus","Exposed","2020",0.533380611274947,-0.789263921993935,1.93569160453265,"n","Stable","n",20,2
+"Porites","Labroides.dimidiatus","Lagoon","2011",0.0714100314622577,-0.360934346197837,0.572755460687745,"n","Stable","n",49,10
+"Porites","Labroides.dimidiatus","Lagoon","2015/2017",-0.136871331906555,-0.424743181204406,0.14410912838315,"n","Stable","n",49,10
+"Porites","Labroides.dimidiatus","Lagoon","2020",0.0679347365859199,-0.419458507748914,0.58788885398269,"n","Stable","n",49,10
+"Porites","Labroides.dimidiatus","Sheltered","2011",0.164008638299636,-0.577520167504986,0.896632034843492,"n","Stable","n",69,14
+"Porites","Labroides.dimidiatus","Sheltered","2015/2017",0.108384433860016,-0.312351749327433,0.544928233048267,"n","Stable","n",69,14
+"Porites","Labroides.dimidiatus","Sheltered","2020",-0.181733051391394,-0.667557263312688,0.282736493708853,"n","Stable","n",69,14
+"Porites","Labroides.dimidiatus","Oblique","2011",-0.342669118597389,-0.762650926793526,0.0682457900237523,"n","Stable","n",49,13
+"Porites","Labroides.dimidiatus","Oblique","2015/2017",0.0827272993194729,-0.272307068818236,0.471621842628565,"n","Stable","n",49,13
+"Porites","Labroides.dimidiatus","Oblique","2020",-0.158806433642081,-0.842274743455278,0.497140642109343,"n","Stable","n",49,13
+"Porites","Labroides.dimidiatus","Exposed","2011",0.0128926520682565,-0.241706308402627,0.255513492152318,"n","Stable","n",75,15
+"Porites","Labroides.dimidiatus","Exposed","2015/2017",0.0205977878221849,-0.355796243240718,0.36109621999276,"n","Stable","n",75,15
+"Porites","Labroides.dimidiatus","Exposed","2020",0.212855334400861,-0.0642471532603395,0.494663677202766,"n","Stable","n",75,15
+"Porites","Chrysiptera.caesifrons","Oblique","2011",-0.254165642192701,-1.40277221162182,0.834281692750778,"n","Stable","n",18,1
+"Porites","Chrysiptera.caesifrons","Oblique","2015/2017",-0.477582104023946,-1.44489263125195,0.526251380635699,"n","Stable","n",18,1
+"Porites","Chrysiptera.caesifrons","Oblique","2020",0.127098982310917,-1.60183198180346,1.78134217298589,"n","Stable","n",18,1
+"Porites","Chrysiptera.caesifrons","Exposed","2011",-0.0453524279950644,-0.552655473957691,0.484497657302256,"n","Stable","n",31,4
+"Porites","Chrysiptera.caesifrons","Exposed","2015/2017",-0.386901944753025,-0.949564865687336,0.167473246986191,"n","Stable","n",31,4
+"Porites","Chrysiptera.caesifrons","Exposed","2020",-0.627523815792592,-1.57727486292811,0.264102013479487,"n","Stable","n",31,4
+"Porites","Neoglyphidodon.nigroris","Lagoon","2011",1.48522482551204,0.570346857629261,2.35058760712433,"+","Weaker","+",13,1
+"Porites","Neoglyphidodon.nigroris","Lagoon","2015/2017",2.64384943805621,1.4289696993082,3.76330398823481,"+","Weaker","+",13,1
+"Porites","Neoglyphidodon.nigroris","Lagoon","2020",0.935427755279112,-0.549305229778156,2.53405473608476,"n","Weaker","+",13,1
+"Porites","Neoglyphidodon.nigroris","Oblique","2011",0.137572215832512,-0.856656386654436,1.14549297364833,"n","Stable","n",21,2
+"Porites","Neoglyphidodon.nigroris","Oblique","2015/2017",0.154666043244564,-0.628289777531734,0.925749648466649,"n","Stable","n",21,2
+"Porites","Neoglyphidodon.nigroris","Oblique","2020",-0.410913044915272,-1.92850863575126,1.26749857180735,"n","Stable","n",21,2
+"Porites","Neoglyphidodon.nigroris","Exposed","2011",-0.749115708185298,-1.71579463085448,0.17059111034223,"n","Stable","n",29,4
+"Porites","Neoglyphidodon.nigroris","Exposed","2015/2017",-0.494119835213726,-1.28496372229841,0.228339560320308,"n","Stable","n",29,4
+"Porites","Neoglyphidodon.nigroris","Exposed","2020",-0.589715388488306,-1.57668971768521,0.338613315469502,"n","Stable","n",29,4
+"Porites","Dischistodus.perspicillatus","Lagoon","2011",-0.281656741542547,-1.38472029874129,0.799580223999726,"n","Stable","n",14,4
+"Porites","Dischistodus.perspicillatus","Lagoon","2015/2017",-0.139899529626259,-1.14560473949015,0.915382871335964,"n","Stable","n",14,4
+"Porites","Dischistodus.perspicillatus","Lagoon","2020",0.0796797448479162,-0.777011261573307,0.881984569369365,"n","Stable","n",14,4
+"Porites","Dischistodus.perspicillatus","Sheltered","2011",0.401163234176577,-0.913288898983751,1.69037506384598,"n","Stable","n",8,1
+"Porites","Dischistodus.perspicillatus","Sheltered","2015/2017",0.0631832043069826,-1.44851314227415,1.53304299363582,"n","Stable","n",8,1
+"Porites","Dischistodus.perspicillatus","Sheltered","2020",0.849497969971737,-0.239466801838702,1.9246190003999,"n","Stable","n",8,1
+"Porites","Dischistodus.perspicillatus","Oblique","2011",-0.644963830828773,-1.7617055267537,0.395243823966069,"n","Stable","n",10,1
+"Porites","Dischistodus.perspicillatus","Oblique","2015/2017",-0.463166563476175,-2.07709770978665,1.12489689009974,"n","Stable","n",10,1
+"Porites","Dischistodus.perspicillatus","Oblique","2020",-0.360031773067051,-1.98988276802288,1.18025090779156,"n","Stable","n",10,1
+"Porites","Dischistodus.prosopotaenia","Lagoon","2011",0.112973683944148,-0.313449226887997,0.583706330621226,"n","Bounce back","n - n",38,9
+"Porites","Dischistodus.prosopotaenia","Lagoon","2015/2017",-0.585239766794581,-1.04957609400049,-0.097724837640726,"-","Bounce back","n - n",38,9
+"Porites","Dischistodus.prosopotaenia","Lagoon","2020",-0.017861574395138,-0.498088377039949,0.473239381242593,"n","Bounce back","n - n",38,9
+"Porites","Dischistodus.prosopotaenia","Sheltered","2011",0.235417967712478,-0.698521551095496,1.11864609406098,"n","Stable","n",25,4
+"Porites","Dischistodus.prosopotaenia","Sheltered","2015/2017",0.0308029035158558,-0.331735141701074,0.389758452083811,"n","Stable","n",25,4
+"Porites","Dischistodus.prosopotaenia","Sheltered","2020",-0.272769090175915,-1.81784313098342,1.74911810810681,"n","Stable","n",25,4
+"Porites","Dischistodus.prosopotaenia","Oblique","2011",-0.79809725700878,-1.86632210819785,0.208711851314774,"n","Stable","n",15,5
+"Porites","Dischistodus.prosopotaenia","Oblique","2015/2017",-0.834672893663284,-2.13108273630987,0.352073260585968,"n","Stable","n",15,5
+"Porites","Dischistodus.prosopotaenia","Oblique","2020",-0.676188899553001,-2.07914731059293,0.687610371772053,"n","Stable","n",15,5
+"Porites","Hemiglyphidodon.plagiometopon","Lagoon","2011",0.827453182809645,0.4549469835938,1.19439326879478,"+","Stable","+",38,2
+"Porites","Hemiglyphidodon.plagiometopon","Lagoon","2015/2017",0.494534345646326,0.140198134911316,0.85422607179521,"+","Stable","+",38,2
+"Porites","Hemiglyphidodon.plagiometopon","Lagoon","2020",1.03942616358309,0.137305191228734,1.88595950377692,"+","Stable","+",38,2
+"Porites","Pomacentrus.adelus","Lagoon","2011",-0.161046759269202,-0.321098320287319,-0.00526882081817348,"-","Weaker","-",72,18
+"Porites","Pomacentrus.adelus","Lagoon","2015/2017",-0.165166476771444,-0.289561273390632,-0.045862474385558,"-","Weaker","-",72,18
+"Porites","Pomacentrus.adelus","Lagoon","2020",-0.110796008662225,-0.251884638287947,0.0355764362877835,"n","Weaker","-",72,18
+"Porites","Pomacentrus.adelus","Sheltered","2011",1.82268073843594,1.37684711559859,2.2575506166279,"+","Weaker","+",61,17
+"Porites","Pomacentrus.adelus","Sheltered","2015/2017",0.582303321236117,0.435590427266902,0.735798736668926,"+","Weaker","+",61,17
+"Porites","Pomacentrus.adelus","Sheltered","2020",0.470638361169461,0.317282464843629,0.608828659430856,"+","Weaker","+",61,17
+"Porites","Pomacentrus.adelus","Oblique","2011",-0.14010780288071,-0.424259357605933,0.141455271226732,"n","Stable","n",49,11
+"Porites","Pomacentrus.adelus","Oblique","2015/2017",0.0874431148445734,-0.426282462433221,0.681419671278377,"n","Stable","n",49,11
+"Porites","Pomacentrus.adelus","Oblique","2020",-0.0458000838330495,-0.897112387551715,0.800857766428408,"n","Stable","n",49,11
+"Porites","Pomacentrus.adelus","Exposed","2011",0.712485586141471,0.337123754813547,1.10409554066706,"+","Weaker","+",26,8
+"Porites","Pomacentrus.adelus","Exposed","2015/2017",0.541730558670259,-0.344279493853719,1.47623142376236,"n","Weaker","+",26,8
+"Porites","Pomacentrus.adelus","Exposed","2020",-0.36491611845002,-1.13297561730883,0.396333563562735,"n","Weaker","+",26,8
+"Porites","Pomacentrus.wardi","Lagoon","2011",-0.183301819609432,-0.691742681417168,0.325192473643597,"n","Bounce back","n + n",22,1
+"Porites","Pomacentrus.wardi","Lagoon","2015/2017",1.08583987576577,0.380103192522199,1.83609521737469,"+","Bounce back","n + n",22,1
+"Porites","Pomacentrus.wardi","Lagoon","2020",0.112434336772044,-1.61923107115712,2.00194462051468,"n","Bounce back","n + n",22,1
+"Porites","Pomacentrus.wardi","Sheltered","2011",0.831410732886244,0.0458649645863716,1.67036129125381,"+","Weaker","+",54,8
+"Porites","Pomacentrus.wardi","Sheltered","2015/2017",-0.238889502064228,-0.664691352156638,0.162616746908839,"n","Weaker","+",54,8
+"Porites","Pomacentrus.wardi","Sheltered","2020",-0.221556704550432,-0.817140029858024,0.382868944317806,"n","Weaker","+",54,8
+"Porites","Pomacentrus.wardi","Oblique","2011",-0.335741198289075,-1.15602544211913,0.585342499225476,"n","Stable","n",32,3
+"Porites","Pomacentrus.wardi","Oblique","2015/2017",-0.239904496554725,-0.693695758423928,0.234179578984367,"n","Stable","n",32,3
+"Porites","Pomacentrus.wardi","Oblique","2020",0.612605822440534,-0.366024184816183,1.53495738659956,"n","Stable","n",32,3
+"Porites","Pomacentrus.wardi","Exposed","2011",0.0261638446708407,-0.405858233388017,0.44251609831133,"n","Stronger","-",48,9
+"Porites","Pomacentrus.wardi","Exposed","2015/2017",-0.537465158137662,-0.910557952267368,-0.131194371352649,"-","Stronger","-",48,9
+"Porites","Pomacentrus.wardi","Exposed","2020",-0.940344158281981,-1.83442260032291,-0.0746467682600951,"-","Stronger","-",48,9
+"Porites","Pomacentrus.grammorhynchus","Lagoon","2011",0.52518712147257,0.267963565504488,0.800529293388536,"+","Weaker","+",47,12
+"Porites","Pomacentrus.grammorhynchus","Lagoon","2015/2017",0.215418516475918,-0.0535252095645546,0.499288841891712,"n","Weaker","+",47,12
+"Porites","Pomacentrus.grammorhynchus","Lagoon","2020",0.225089260672808,-0.0745447115634761,0.526172420463354,"n","Weaker","+",47,12
+"Porites","Parupeneus.crassilabris","Sheltered","2011",-0.140179812000511,-1.6693032680777,1.23459873582595,"n","Stable","n",9,2
+"Porites","Parupeneus.crassilabris","Sheltered","2015/2017",-0.31243353966694,-2.01488620688579,1.2648874753595,"n","Stable","n",9,2
+"Porites","Parupeneus.crassilabris","Sheltered","2020",-0.266931227627293,-2.18465472273925,1.55197637688445,"n","Stable","n",9,2
+"Porites","Parupeneus.crassilabris","Oblique","2011",0.337813838150539,-0.685845972292043,1.2800335203948,"n","Stable","n",19,1
+"Porites","Parupeneus.crassilabris","Oblique","2015/2017",0.717384530176649,-0.15003666056586,1.50419821849164,"n","Stable","n",19,1
+"Porites","Parupeneus.crassilabris","Oblique","2020",0.264953508708264,-1.35480849195349,1.94047118844503,"n","Stable","n",19,1
+"Porites","Parupeneus.crassilabris","Exposed","2011",-0.0120765932694628,-0.830666462828944,0.798213657207256,"n","Stable","n",16,5
+"Porites","Parupeneus.crassilabris","Exposed","2015/2017",0.28967472497043,-0.926059417218482,1.59387768139646,"n","Stable","n",16,5
+"Porites","Parupeneus.crassilabris","Exposed","2020",0.731626928656862,-0.655800699292911,2.11207930176425,"n","Stable","n",16,5
+"Porites","Parupeneus.multifasciatus","Lagoon","2011",-0.800158293986648,-1.87027991296362,0.276363411762333,"n","Stable","n",11,2
+"Porites","Parupeneus.multifasciatus","Lagoon","2015/2017",-0.73520951613507,-1.79699893036752,0.294573252082557,"n","Stable","n",11,2
+"Porites","Parupeneus.multifasciatus","Lagoon","2020",-0.440579076614232,-1.95737440480188,0.90456751343271,"n","Stable","n",11,2
+"Porites","Parupeneus.multifasciatus","Sheltered","2011",-0.1685371121049,-0.823059220897676,0.543155420775179,"n","Bounce back","n - n",63,15
+"Porites","Parupeneus.multifasciatus","Sheltered","2015/2017",-1.25394433788362,-1.95026843305027,-0.589681828200639,"-","Bounce back","n - n",63,15
+"Porites","Parupeneus.multifasciatus","Sheltered","2020",0.0105673188971635,-0.321438159454601,0.311073998064103,"n","Bounce back","n - n",63,15
+"Porites","Parupeneus.multifasciatus","Oblique","2011",-0.481472438715049,-0.994758747685296,0.0348813552139973,"n","Stronger","-",45,9
+"Porites","Parupeneus.multifasciatus","Oblique","2015/2017",-0.140322750367447,-0.527140748547993,0.227064923611749,"n","Stronger","-",45,9
+"Porites","Parupeneus.multifasciatus","Oblique","2020",-1.59222478449066,-2.60167964266282,-0.512506948450323,"-","Stronger","-",45,9
+"Porites","Parupeneus.multifasciatus","Exposed","2011",0.0689483197068926,-0.2611201718438,0.388883454090262,"n","Stable","n",43,9
+"Porites","Parupeneus.multifasciatus","Exposed","2015/2017",-0.0703951602746116,-0.491402842746311,0.370781293574112,"n","Stable","n",43,9
+"Porites","Parupeneus.multifasciatus","Exposed","2020",0.00943170657141647,-0.543579597350345,0.522794202595719,"n","Stable","n",43,9
+"Porites","Sufflamen.chrysopterus","Sheltered","2011",-0.994041183846735,-1.79363737046026,-0.161626537424127,"-","Stable","-",73,17
+"Porites","Sufflamen.chrysopterus","Sheltered","2015/2017",-1.03583345722316,-1.56566446372369,-0.516476739268455,"-","Stable","-",73,17
+"Porites","Sufflamen.chrysopterus","Sheltered","2020",-1.65484280615004,-2.78975044855474,-0.571972020832391,"-","Stable","-",73,17
+"Porites","Sufflamen.chrysopterus","Oblique","2011",-0.0782347324503248,-0.456523083485081,0.282076359972962,"n","Stronger","+",39,10
+"Porites","Sufflamen.chrysopterus","Oblique","2015/2017",0.072075322677783,-0.388950243139675,0.554167763355792,"n","Stronger","+",39,10
+"Porites","Sufflamen.chrysopterus","Oblique","2020",1.27435681470835,0.420884435925245,2.07949570492781,"+","Stronger","+",39,10
+"Porites","Sufflamen.chrysopterus","Exposed","2011",-0.181435920597211,-0.782286661364196,0.348553493270231,"n","Bounce back","n - n",38,5
+"Porites","Sufflamen.chrysopterus","Exposed","2015/2017",-0.568428663247458,-1.11673113931941,-0.0106902496143277,"-","Bounce back","n - n",38,5
+"Porites","Sufflamen.chrysopterus","Exposed","2020",0.407120452031925,-0.11146170120918,0.931765083858636,"n","Bounce back","n - n",38,5
+"Porites","Pomacentrus.amboinensis","Lagoon","2011",0.210853948872676,-0.0942306836998341,0.51223655101694,"n","Stable","n",59,16
+"Porites","Pomacentrus.amboinensis","Lagoon","2015/2017",0.106688433773546,-0.0469731507937468,0.257921310937718,"n","Stable","n",59,16
+"Porites","Pomacentrus.amboinensis","Lagoon","2020",0.0977402457373387,-0.0827557791740219,0.275703898519623,"n","Stable","n",59,16
+"Porites","Pomacentrus.amboinensis","Sheltered","2011",0.520026022971964,0.182573932735295,0.899663884903475,"+","Change","+ to -",86,22
+"Porites","Pomacentrus.amboinensis","Sheltered","2015/2017",-0.146257190740271,-0.263859690086178,-0.0333809443075097,"-","Change","+ to -",86,22
+"Porites","Pomacentrus.amboinensis","Sheltered","2020",-0.351197371697943,-0.46918667372438,-0.238086444940791,"-","Change","+ to -",86,22
+"Porites","Pomacentrus.amboinensis","Oblique","2011",-0.711811463502692,-0.887065470261177,-0.546493463983779,"-","Weaker","-",57,13
+"Porites","Pomacentrus.amboinensis","Oblique","2015/2017",-0.0155739602661547,-0.204953162553807,0.167937624502201,"n","Weaker","-",57,13
+"Porites","Pomacentrus.amboinensis","Oblique","2020",0.18192617130113,-0.108054732045503,0.482336403908221,"n","Weaker","-",57,13
+"Porites","Pomacentrus.amboinensis","Exposed","2011",-0.0674474861659466,-0.185418086623258,0.0567013395966569,"n","Stable","n",64,15
+"Porites","Pomacentrus.amboinensis","Exposed","2015/2017",-0.114756514357817,-0.278323811339874,0.0498106022241132,"n","Stable","n",64,15
+"Porites","Pomacentrus.amboinensis","Exposed","2020",-0.00433697971710924,-0.136013039325462,0.140073793408646,"n","Stable","n",64,15
+"Porites","Pomacentrus.brachialis","Lagoon","2011",-1.33659059968279,-1.7896378159694,-0.934031765553414,"-","Bounce back","- n -",38,8
+"Porites","Pomacentrus.brachialis","Lagoon","2015/2017",0.0831142523500271,-0.180568309608105,0.355909781168918,"n","Bounce back","- n -",38,8
+"Porites","Pomacentrus.brachialis","Lagoon","2020",-0.378927877047392,-0.72145963160483,-0.0144676492776625,"-","Bounce back","- n -",38,8
+"Porites","Pomacentrus.brachialis","Sheltered","2011",0.128227220345276,-0.447534720299018,0.708619913070606,"n","Stable","n",66,15
+"Porites","Pomacentrus.brachialis","Sheltered","2015/2017",0.0964261910292522,-0.158426290293733,0.349186265220567,"n","Stable","n",66,15
+"Porites","Pomacentrus.brachialis","Sheltered","2020",0.117892204906911,-0.112991494370817,0.353382638056019,"n","Stable","n",66,15
+"Porites","Pomacentrus.brachialis","Oblique","2011",-0.0565516938077031,-0.211581335801384,0.0974188246477752,"n","Stronger","-",51,10
+"Porites","Pomacentrus.brachialis","Oblique","2015/2017",0.366624629350737,0.14523079719936,0.593071183184975,"+","Stronger","-",51,10
+"Porites","Pomacentrus.brachialis","Oblique","2020",-1.4705600806248,-1.9154164016727,-1.04309166777739,"-","Stronger","-",51,10
+"Porites","Pomacentrus.brachialis","Exposed","2011",0.239881421903257,0.139344875432471,0.343001079020269,"+","Weaker","+",78,18
+"Porites","Pomacentrus.brachialis","Exposed","2015/2017",0.660110992674764,0.515638652809457,0.80856614343179,"+","Weaker","+",78,18
+"Porites","Pomacentrus.brachialis","Exposed","2020",-0.103853898415165,-0.279441966594504,0.0764253781342177,"n","Weaker","+",78,18
+"Physogyra","Cheilinus.chlorourus","Sheltered","2011",-0.119705924797497,-0.456705019074434,0.215923716149518,"n","Stronger","+",41,9
+"Physogyra","Cheilinus.chlorourus","Sheltered","2015/2017",0.550758572935338,0.131181048003498,0.991394631635842,"+","Stronger","+",41,9
+"Physogyra","Cheilinus.chlorourus","Sheltered","2020",0.709587983433001,0.270509524652198,1.1992481581612,"+","Stronger","+",41,9
+"Physogyra","Thalassoma.lunare","Sheltered","2011",0.0415201691498403,-0.0755450572660266,0.157703529142964,"n","Stronger","+",93,24
+"Physogyra","Thalassoma.lunare","Sheltered","2015/2017",0.394362666557215,0.166785788834773,0.606216029663301,"+","Stronger","+",93,24
+"Physogyra","Thalassoma.lunare","Sheltered","2020",0.260823401542905,0.0677232732214179,0.433036456055106,"+","Stronger","+",93,24
+"Physogyra","Pomacentrus.amboinensis","Sheltered","2011",-0.167862057601845,-0.271500767068346,-0.0610908334813303,"-","Weaker","-",86,22
+"Physogyra","Pomacentrus.amboinensis","Sheltered","2015/2017",0.338744932364144,0.195163858209298,0.497276322356583,"+","Weaker","-",86,22
+"Physogyra","Pomacentrus.amboinensis","Sheltered","2020",-0.0814486239449411,-0.213784192295634,0.0402814078295251,"n","Weaker","-",86,22
+"Physogyra","Cephalopholis.boenak","Sheltered","2011",-0.0167102283607898,-0.797944879037516,0.728560608095904,"n","Bounce back","n + n",23,5
+"Physogyra","Cephalopholis.boenak","Sheltered","2015/2017",1.09282728592823,0.343135874674715,1.786527448858,"+","Bounce back","n + n",23,5
+"Physogyra","Cephalopholis.boenak","Sheltered","2020",0.0455022869234938,-0.647748224463214,0.703693751015749,"n","Bounce back","n + n",23,5
+"Physogyra","Chaetodon.auriga","Sheltered","2011",-0.104289603071516,-0.608360905643622,0.36247321374276,"n","Stable","n",31,6
+"Physogyra","Chaetodon.auriga","Sheltered","2015/2017",0.376139656794025,-0.418388703972084,1.06792142370406,"n","Stable","n",31,6
+"Physogyra","Chaetodon.auriga","Sheltered","2020",0.260586651407881,-0.480872404266904,0.937032306564817,"n","Stable","n",31,6
+"Physogyra","Chrysiptera.flavipinnis","Sheltered","2011",0.0873505935435742,-0.416094467783068,0.56466678496605,"n","Bounce back","n + n",27,3
+"Physogyra","Chrysiptera.flavipinnis","Sheltered","2015/2017",1.34308671379973,0.659161020487318,2.07004090803827,"+","Bounce back","n + n",27,3
+"Physogyra","Chrysiptera.flavipinnis","Sheltered","2020",0.440861461452139,-0.332077210244734,1.18700533176502,"n","Bounce back","n + n",27,3
+"Physogyra","Halichoeres.melanurus","Sheltered","2011",0.0933258691977307,-0.0991744161002543,0.2871210762994,"n","Stronger","+",72,20
+"Physogyra","Halichoeres.melanurus","Sheltered","2015/2017",0.618653904319966,0.307058096770447,0.945451278890118,"+","Stronger","+",72,20
+"Physogyra","Halichoeres.melanurus","Sheltered","2020",0.570290545816773,0.285985376608437,0.864067894516324,"+","Stronger","+",72,20
+"Physogyra","Pomacentrus.chrysurus","Sheltered","2011",-0.663308166531042,-1.1487143505031,-0.22448083706314,"-","Weaker","-",29,6
+"Physogyra","Pomacentrus.chrysurus","Sheltered","2015/2017",0.984754724819339,0.287605323221044,1.67068084683795,"+","Weaker","-",29,6
+"Physogyra","Pomacentrus.chrysurus","Sheltered","2020",-0.861790534423278,-1.77961033041032,0.0567830117557833,"n","Weaker","-",29,6
+"Physogyra","Scolopsis.monogramma","Sheltered","2011",0.470335836549992,-0.115009393750825,1.06629691541366,"n","Bounce back","n + n",25,4
+"Physogyra","Scolopsis.monogramma","Sheltered","2015/2017",0.816744445779927,0.0495667452790371,1.58360041815996,"+","Bounce back","n + n",25,4
+"Physogyra","Scolopsis.monogramma","Sheltered","2020",0.257777490102174,-0.6111275802173,1.11278484195988,"n","Bounce back","n + n",25,4
+"Diploastrea","Acanthochromis.polyacanthus","Lagoon","2011",-0.877797691083001,-2.61871666355597,0.792122850987653,"n","Stable","n",34,5
+"Diploastrea","Acanthochromis.polyacanthus","Lagoon","2015/2017",-1.45021470226702,-3.49736153074457,0.426081414255748,"n","Stable","n",34,5
+"Diploastrea","Acanthochromis.polyacanthus","Lagoon","2020",-1.25985015867864,-3.70571023936799,0.832675755562377,"n","Stable","n",34,5
+"Diploastrea","Acanthochromis.polyacanthus","Sheltered","2011",0.397117971122088,0.236736761101298,0.570378481376054,"+","Weaker","+",38,6
+"Diploastrea","Acanthochromis.polyacanthus","Sheltered","2015/2017",0.838826670879628,0.476994339572826,1.1975587131401,"+","Weaker","+",38,6
+"Diploastrea","Acanthochromis.polyacanthus","Sheltered","2020",0.0234420062570523,-0.292393472460844,0.342477868995616,"n","Weaker","+",38,6
+"Diploastrea","Acanthochromis.polyacanthus","Oblique","2011",-0.632866698879681,-1.37571912771398,0.0811129699457069,"n","Stronger","-",56,8
+"Diploastrea","Acanthochromis.polyacanthus","Oblique","2015/2017",-0.25347125725344,-0.378239325449442,-0.128293195190281,"-","Stronger","-",56,8
+"Diploastrea","Acanthochromis.polyacanthus","Oblique","2020",-0.37724661916179,-0.511297873343665,-0.2464771856487,"-","Stronger","-",56,8
+"Diploastrea","Acanthochromis.polyacanthus","Exposed","2011",-0.0442693418347307,-0.243803766617248,0.13247723093491,"n","Bounce back","n + n",79,17
+"Diploastrea","Acanthochromis.polyacanthus","Exposed","2015/2017",0.384780443544504,0.230799642588806,0.557322404085767,"+","Bounce back","n + n",79,17
+"Diploastrea","Acanthochromis.polyacanthus","Exposed","2020",-0.0175869542539683,-0.26056982264538,0.231179322763865,"n","Bounce back","n + n",79,17
+"Diploastrea","Acanthurus.blochii","Lagoon","2011",-0.0217798427726599,-1.37882085323469,1.35657149680463,"n","Stable","n",34,6
+"Diploastrea","Acanthurus.blochii","Lagoon","2015/2017",0.0160453137319987,-1.15775902310168,1.27748247727658,"n","Stable","n",34,6
+"Diploastrea","Acanthurus.blochii","Lagoon","2020",-0.401650985035654,-2.6510545227876,2.03759823580356,"n","Stable","n",34,6
+"Diploastrea","Acanthurus.blochii","Sheltered","2011",0.988119487568951,0.439307564192177,1.56217242147511,"+","Weaker","+",42,11
+"Diploastrea","Acanthurus.blochii","Sheltered","2015/2017",0.303270072101615,-0.692201106801463,1.4520331834683,"n","Weaker","+",42,11
+"Diploastrea","Acanthurus.blochii","Sheltered","2020",0.171422301671267,-0.242202408531284,0.565628658290336,"n","Weaker","+",42,11
+"Diploastrea","Acanthurus.blochii","Oblique","2011",-1.06844900039252,-1.82455547286349,-0.263093955259365,"-","Weaker","-",37,6
+"Diploastrea","Acanthurus.blochii","Oblique","2015/2017",0.274749695753329,-0.0255726176118571,0.592882491576333,"n","Weaker","-",37,6
+"Diploastrea","Acanthurus.blochii","Oblique","2020",0.0234872616172629,-0.130725969976879,0.179792401024088,"n","Weaker","-",37,6
+"Diploastrea","Acanthurus.blochii","Exposed","2011",0.128987972600046,0.0535580459966241,0.209527693127484,"+","Bounce back","+ n +",60,7
+"Diploastrea","Acanthurus.blochii","Exposed","2015/2017",0.0133473607707871,-0.169234913844605,0.21947222127227,"n","Bounce back","+ n +",60,7
+"Diploastrea","Acanthurus.blochii","Exposed","2020",0.578002161511013,0.320654966984876,0.855042699194883,"+","Bounce back","+ n +",60,7
+"Diploastrea","Acanthurus.nigrofuscus","Lagoon","2011",-0.00826721374811484,-1.06817649761905,1.21254312331734,"n","Stable","n",19,4
+"Diploastrea","Acanthurus.nigrofuscus","Lagoon","2015/2017",-0.00845894460009409,-1.07813802888152,1.15107303406464,"n","Stable","n",19,4
+"Diploastrea","Acanthurus.nigrofuscus","Lagoon","2020",-0.405042404109421,-0.88844159586381,0.0389326352679262,"n","Stable","n",19,4
+"Diploastrea","Acanthurus.nigrofuscus","Sheltered","2011",0.054431185568529,-0.0583344529928809,0.159985551724162,"n","Stronger","+",71,17
+"Diploastrea","Acanthurus.nigrofuscus","Sheltered","2015/2017",0.0687758971111118,-0.166110616054254,0.273640675524632,"n","Stronger","+",71,17
+"Diploastrea","Acanthurus.nigrofuscus","Sheltered","2020",0.311809800151346,0.12593412795502,0.49935525889714,"+","Stronger","+",71,17
+"Diploastrea","Acanthurus.nigrofuscus","Oblique","2011",0.049319615457034,-0.585200042084125,0.796247577938288,"n","Stable","n",58,8
+"Diploastrea","Acanthurus.nigrofuscus","Oblique","2015/2017",-0.106842408899063,-0.290730190150214,0.0687496236603806,"n","Stable","n",58,8
+"Diploastrea","Acanthurus.nigrofuscus","Oblique","2020",0.100351871893789,-0.107430213666362,0.305815361706777,"n","Stable","n",58,8
+"Diploastrea","Acanthurus.nigrofuscus","Exposed","2011",0.0513039498880069,-0.0878856223198454,0.170150010984003,"n","Stronger","+",73,18
+"Diploastrea","Acanthurus.nigrofuscus","Exposed","2015/2017",-0.0499074559470943,-0.232462222873949,0.127563200358395,"n","Stronger","+",73,18
+"Diploastrea","Acanthurus.nigrofuscus","Exposed","2020",0.291298337132158,0.0877858900860247,0.504649826112541,"+","Stronger","+",73,18
+"Diploastrea","Amblyglyphidodon.leucogaster","Lagoon","2011",-0.223395969429544,-1.62038808767424,1.0636061703529,"n","Stable","n",13,1
+"Diploastrea","Amblyglyphidodon.leucogaster","Lagoon","2015/2017",0.0563143718575566,-1.22730577124088,1.26406133223628,"n","Stable","n",13,1
+"Diploastrea","Amblyglyphidodon.leucogaster","Lagoon","2020",-0.594832204240638,-2.88409639846714,1.56167076939215,"n","Stable","n",13,1
+"Diploastrea","Amblyglyphidodon.leucogaster","Oblique","2011",0.130507660081358,-0.864579864447762,1.21069464460688,"n","Stable","n",16,1
+"Diploastrea","Amblyglyphidodon.leucogaster","Oblique","2015/2017",0.0780707284688452,-0.334434888792032,0.496583537020257,"n","Stable","n",16,1
+"Diploastrea","Amblyglyphidodon.leucogaster","Oblique","2020",-0.611742063530012,-2.59582471737491,1.00691004887452,"n","Stable","n",16,1
+"Diploastrea","Amblyglyphidodon.leucogaster","Exposed","2011",-0.330025793260261,-1.24898336839726,0.594001861330071,"n","Bounce back","n + n",39,7
+"Diploastrea","Amblyglyphidodon.leucogaster","Exposed","2015/2017",0.709239127669503,0.237309602297955,1.2158784006848,"+","Bounce back","n + n",39,7
+"Diploastrea","Amblyglyphidodon.leucogaster","Exposed","2020",0.833556072508892,-0.294518269072341,1.97838763184723,"n","Bounce back","n + n",39,7
+"Diploastrea","Choerodon.fasciatus","Lagoon","2011",0.14092080793566,-1.02928047921712,1.30264986209311,"n","Stable","n",9,2
+"Diploastrea","Choerodon.fasciatus","Lagoon","2015/2017",0.301347844171928,-0.874146067976085,1.44992791110065,"n","Stable","n",9,2
+"Diploastrea","Choerodon.fasciatus","Lagoon","2020",0.362046476857076,-0.563065085323558,1.21563260132308,"n","Stable","n",9,2
+"Diploastrea","Choerodon.fasciatus","Oblique","2011",0.375116812993264,-0.630519442835334,1.3974481763918,"n","Bounce back","n + n",16,2
+"Diploastrea","Choerodon.fasciatus","Oblique","2015/2017",0.597471050310323,0.00105628253592727,1.19596814922955,"+","Bounce back","n + n",16,2
+"Diploastrea","Choerodon.fasciatus","Oblique","2020",-0.221198702040382,-1.31351230098602,0.8399407757463,"n","Bounce back","n + n",16,2
+"Diploastrea","Choerodon.fasciatus","Exposed","2011",0.236921295412962,-0.0447420941501377,0.515066828509703,"n","Stable","n",23,3
+"Diploastrea","Choerodon.fasciatus","Exposed","2015/2017",0.0515932985593421,-0.781662465094826,0.92687984538091,"n","Stable","n",23,3
+"Diploastrea","Choerodon.fasciatus","Exposed","2020",-0.13174547158487,-1.6684989197019,1.13444726672078,"n","Stable","n",23,3
+"Diploastrea","Epibulus.insidiator","Lagoon","2011",-0.859515059275237,-2.60361029649866,0.71570564255012,"n","Stable","n",20,4
+"Diploastrea","Epibulus.insidiator","Lagoon","2015/2017",-1.14572214204749,-3.02807889538843,0.66367989582902,"n","Stable","n",20,4
+"Diploastrea","Epibulus.insidiator","Lagoon","2020",-1.14894990213396,-3.48886772546015,0.792633026078988,"n","Stable","n",20,4
+"Diploastrea","Epibulus.insidiator","Sheltered","2011",0.326206052905435,-0.067545103012975,0.719677653796253,"n","Stable","n",19,4
+"Diploastrea","Epibulus.insidiator","Sheltered","2015/2017",-0.388760241743432,-1.31877438377917,0.523354768193613,"n","Stable","n",19,4
+"Diploastrea","Epibulus.insidiator","Sheltered","2020",-0.94105755379193,-2.26429496064067,0.293838841383774,"n","Stable","n",19,4
+"Diploastrea","Epibulus.insidiator","Oblique","2011",0.585327616623938,-0.371639782688888,1.62007364370021,"n","Stable","n",21,2
+"Diploastrea","Epibulus.insidiator","Oblique","2015/2017",0.500012835418315,-0.109478706277997,1.20144755243878,"n","Stable","n",21,2
+"Diploastrea","Epibulus.insidiator","Oblique","2020",0.321045288637001,-0.661466170770368,1.37661333091432,"n","Stable","n",21,2
+"Diploastrea","Epibulus.insidiator","Exposed","2011",-0.254350051740537,-0.940186714150741,0.334241974526719,"n","Bounce back","n + n",39,7
+"Diploastrea","Epibulus.insidiator","Exposed","2015/2017",0.784204574697254,0.323128642456567,1.22063192021251,"+","Bounce back","n + n",39,7
+"Diploastrea","Epibulus.insidiator","Exposed","2020",-0.324881637770265,-1.62412609300651,0.815819168705104,"n","Bounce back","n + n",39,7
+"Diploastrea","Neoglyphidodon.nigroris","Lagoon","2011",-0.633577620724113,-2.54007640177582,1.14258074506893,"n","Stable","n",13,1
+"Diploastrea","Neoglyphidodon.nigroris","Lagoon","2015/2017",-1.04714174353389,-3.22318644717467,1.11424557998114,"n","Stable","n",13,1
+"Diploastrea","Neoglyphidodon.nigroris","Lagoon","2020",-0.762108796323607,-3.40315074225902,1.78866683941014,"n","Stable","n",13,1
+"Diploastrea","Neoglyphidodon.nigroris","Oblique","2011",0.103377672541161,-0.863010012891948,1.05082635080061,"n","Stable","n",21,2
+"Diploastrea","Neoglyphidodon.nigroris","Oblique","2015/2017",-0.16560731329324,-0.695442035086387,0.337514197046943,"n","Stable","n",21,2
+"Diploastrea","Neoglyphidodon.nigroris","Oblique","2020",-0.132058472994849,-0.859659326675569,0.621233706679106,"n","Stable","n",21,2
+"Diploastrea","Neoglyphidodon.nigroris","Exposed","2011",0.052934467506962,-0.257539359800262,0.35833967684448,"n","Bounce back","n + n",29,4
+"Diploastrea","Neoglyphidodon.nigroris","Exposed","2015/2017",0.491731699524321,0.0233083907564833,0.964169131397483,"+","Bounce back","n + n",29,4
+"Diploastrea","Neoglyphidodon.nigroris","Exposed","2020",-0.729767268279344,-1.84430071716395,0.309180318895869,"n","Bounce back","n + n",29,4
+"Diploastrea","Plectroglyphidodon.lacrymatus","Oblique","2011",0.110846382171196,-0.716610534989343,0.959898121468882,"n","Bounce back","n - n",22,3
+"Diploastrea","Plectroglyphidodon.lacrymatus","Oblique","2015/2017",-0.161972924437752,-0.307723077015794,-0.0238879096389155,"-","Bounce back","n - n",22,3
+"Diploastrea","Plectroglyphidodon.lacrymatus","Oblique","2020",-0.202691449737221,-0.485984513325548,0.0602811349141348,"n","Bounce back","n - n",22,3
+"Diploastrea","Plectroglyphidodon.lacrymatus","Exposed","2011",-0.213381710517174,-0.402313934493463,-0.0238402808165574,"-","Weaker","-",54,11
+"Diploastrea","Plectroglyphidodon.lacrymatus","Exposed","2015/2017",0.644526107150351,0.179114829162586,1.09298754328549,"+","Weaker","-",54,11
+"Diploastrea","Plectroglyphidodon.lacrymatus","Exposed","2020",-0.188668618295411,-0.579547134442237,0.186298219119635,"n","Weaker","-",54,11
+"Diploastrea","Thalassoma.hardwicke","Lagoon","2011",-0.614935941480579,-2.2969891942891,1.07759370926667,"n","Stable","n",9,1
+"Diploastrea","Thalassoma.hardwicke","Lagoon","2015/2017",-0.865825814739137,-2.91547290077914,1.08166774127913,"n","Stable","n",9,1
+"Diploastrea","Thalassoma.hardwicke","Lagoon","2020",-0.934079504544539,-3.34043366092148,1.52276365529634,"n","Stable","n",9,1
+"Diploastrea","Thalassoma.hardwicke","Oblique","2011",0.0887709015217303,-0.913531777018477,1.10360458157583,"n","Stable","n",22,1
+"Diploastrea","Thalassoma.hardwicke","Oblique","2015/2017",-0.198646064721093,-0.783581381490711,0.360063569685437,"n","Stable","n",22,1
+"Diploastrea","Thalassoma.hardwicke","Oblique","2020",-0.250261827590654,-0.734975108501999,0.293243695761021,"n","Stable","n",22,1
+"Diploastrea","Thalassoma.hardwicke","Exposed","2011",-0.410740680120038,-0.857589796183191,0.00704066540166082,"n","Stable","n",29,3
+"Diploastrea","Thalassoma.hardwicke","Exposed","2015/2017",-0.656070713381574,-1.47720536891285,0.171956477595273,"n","Stable","n",29,3
+"Diploastrea","Thalassoma.hardwicke","Exposed","2020",-0.307231009850229,-0.660815208672034,0.0671711369245145,"n","Stable","n",29,3
+"Diploastrea","Zebrasoma.scopas","Lagoon","2011",0.357504383866496,-0.807637364438122,1.52015346099375,"n","Stable","n",12,1
+"Diploastrea","Zebrasoma.scopas","Lagoon","2015/2017",0.376349081540895,-0.835179882701976,1.49022169340886,"n","Stable","n",12,1
+"Diploastrea","Zebrasoma.scopas","Lagoon","2020",0.772704626252021,-0.0863775154171549,1.716307850595,"n","Stable","n",12,1
+"Diploastrea","Zebrasoma.scopas","Sheltered","2011",0.225855177733914,-0.180920583979741,0.659899030825159,"n","Stable","n",47,13
+"Diploastrea","Zebrasoma.scopas","Sheltered","2015/2017",0.0264608184849962,-0.797124022289481,0.875474559636302,"n","Stable","n",47,13
+"Diploastrea","Zebrasoma.scopas","Sheltered","2020",0.0986161442672046,-0.301723577949758,0.500456945273356,"n","Stable","n",47,13
+"Diploastrea","Zebrasoma.scopas","Oblique","2011",0.3354261418385,-0.510630723149461,1.12952519333442,"n","Stable","n",41,8
+"Diploastrea","Zebrasoma.scopas","Oblique","2015/2017",-0.0281052379929726,-0.467844521694929,0.396553502873076,"n","Stable","n",41,8
+"Diploastrea","Zebrasoma.scopas","Oblique","2020",-0.0153225684610067,-0.608426678164165,0.553996952472289,"n","Stable","n",41,8
+"Diploastrea","Zebrasoma.scopas","Exposed","2011",0.43407925517409,-0.306274032429428,1.06798718246137,"n","Stronger","+",53,11
+"Diploastrea","Zebrasoma.scopas","Exposed","2015/2017",0.1667181705044,-0.183063130021992,0.535249745743045,"n","Stronger","+",53,11
+"Diploastrea","Zebrasoma.scopas","Exposed","2020",0.452589385506446,0.137373854209102,0.773756978173651,"+","Stronger","+",53,11
+"Pocillopora","Dascyllus.reticulatus","Sheltered","2011",0.15676373474782,-0.289115522704151,0.573811879826735,"n","Stronger","-",25,3
+"Pocillopora","Dascyllus.reticulatus","Sheltered","2015/2017",0.449932794516175,-0.663957668495812,1.64547261594186,"n","Stronger","-",25,3
+"Pocillopora","Dascyllus.reticulatus","Sheltered","2020",-1.21639421264418,-1.92865038822208,-0.536386261385815,"-","Stronger","-",25,3
+"Pocillopora","Dascyllus.reticulatus","Oblique","2011",0.0248529062823506,-0.375409463538062,0.490115371426555,"n","Stronger","-",18,2
+"Pocillopora","Dascyllus.reticulatus","Oblique","2015/2017",1.2916379806238,0.200144730850269,2.34824967400783,"+","Stronger","-",18,2
+"Pocillopora","Dascyllus.reticulatus","Oblique","2020",-1.68062099054515,-2.79519041547678,-0.51623606615226,"-","Stronger","-",18,2
+"Pocillopora","Dascyllus.reticulatus","Exposed","2011",-0.265149514351565,-0.887182561379234,0.317806289623718,"n","Stronger","-",21,4
+"Pocillopora","Dascyllus.reticulatus","Exposed","2015/2017",0.303111645713625,-1.03761885877349,1.63819385859031,"n","Stronger","-",21,4
+"Pocillopora","Dascyllus.reticulatus","Exposed","2020",-1.78516475655203,-3.16752840751521,-0.522353980759704,"-","Stronger","-",21,4
+"Pocillopora","Pomacentrus.brachialis","Lagoon","2011",0.309529009403223,0.205368521954131,0.421797337357134,"+","Change","+ to -",38,8
+"Pocillopora","Pomacentrus.brachialis","Lagoon","2015/2017",0.164319379627931,0.0155136914625587,0.31336676318972,"+","Change","+ to -",38,8
+"Pocillopora","Pomacentrus.brachialis","Lagoon","2020",-1.01824600096672,-1.44644146159794,-0.610584279026568,"-","Change","+ to -",38,8
+"Pocillopora","Pomacentrus.brachialis","Sheltered","2011",0.199052096731966,0.0351086832422425,0.373522163922871,"+","Change","+ to -",66,15
+"Pocillopora","Pomacentrus.brachialis","Sheltered","2015/2017",-0.106903215251077,-0.532275360246558,0.312001659649127,"n","Change","+ to -",66,15
+"Pocillopora","Pomacentrus.brachialis","Sheltered","2020",-0.468930862069646,-0.681831079476524,-0.248758803752708,"-","Change","+ to -",66,15
+"Pocillopora","Pomacentrus.brachialis","Oblique","2011",-0.290047388042008,-0.417739332400515,-0.15477714357371,"-","Bounce back","- n -",51,10
+"Pocillopora","Pomacentrus.brachialis","Oblique","2015/2017",0.0373820461575537,-0.201070721372162,0.279687469238752,"n","Bounce back","- n -",51,10
+"Pocillopora","Pomacentrus.brachialis","Oblique","2020",-0.456086946448348,-0.744210999692996,-0.192159529682613,"-","Bounce back","- n -",51,10
+"Pocillopora","Pomacentrus.brachialis","Exposed","2011",0.170071748157483,0.0977767091956139,0.24082399623353,"+","Weaker","+",78,18
+"Pocillopora","Pomacentrus.brachialis","Exposed","2015/2017",0.908840144299486,0.559641242183943,1.2732713352118,"+","Weaker","+",78,18
+"Pocillopora","Pomacentrus.brachialis","Exposed","2020",0.201274814690157,-0.0763272965889428,0.497323649224882,"n","Weaker","+",78,18
+"Pocillopora","Ctenochaetus.striatus","Lagoon","2011",-0.374747702860145,-1.06669718783826,0.324300495239413,"n","Stronger","+",48,10
+"Pocillopora","Ctenochaetus.striatus","Lagoon","2015/2017",-0.471086597430609,-0.778846634276135,-0.185835552643596,"-","Stronger","+",48,10
+"Pocillopora","Ctenochaetus.striatus","Lagoon","2020",0.782444112585116,0.368422524041421,1.20227148041943,"+","Stronger","+",48,10
+"Pocillopora","Ctenochaetus.striatus","Sheltered","2011",-0.173655648858348,-0.3965202076065,0.0398106785265782,"n","Bounce back","n + n",78,21
+"Pocillopora","Ctenochaetus.striatus","Sheltered","2015/2017",0.734750052610746,0.386423830683441,1.07134656625783,"+","Bounce back","n + n",78,21
+"Pocillopora","Ctenochaetus.striatus","Sheltered","2020",0.0148403439600172,-0.14288694182278,0.164081760987301,"n","Bounce back","n + n",78,21
+"Pocillopora","Ctenochaetus.striatus","Oblique","2011",0.110269267448519,-0.141905693124727,0.350738725864289,"n","Stronger","+",61,11
+"Pocillopora","Ctenochaetus.striatus","Oblique","2015/2017",0.229334926047626,0.0300193201593402,0.421853556554197,"+","Stronger","+",61,11
+"Pocillopora","Ctenochaetus.striatus","Oblique","2020",0.184929057141129,0.0148481803119012,0.342533369702096,"+","Stronger","+",61,11
+"Pocillopora","Ctenochaetus.striatus","Exposed","2011",-0.246147489651402,-0.424366290312264,-0.0802093078654025,"-","Change","- to +",80,20
+"Pocillopora","Ctenochaetus.striatus","Exposed","2015/2017",0.596529335071655,0.210141477396121,0.997934821775459,"+","Change","- to +",80,20
+"Pocillopora","Ctenochaetus.striatus","Exposed","2020",0.327233088257602,0.137609646596616,0.517906614926005,"+","Change","- to +",80,20
+"Pocillopora","Chaetodon.lunulatus","Lagoon","2011",0.00477725608569609,-0.242163280348336,0.250754609276669,"n","Stable","n",34,9
+"Pocillopora","Chaetodon.lunulatus","Lagoon","2015/2017",0.01865317506958,-0.953741702786346,0.988968077685684,"n","Stable","n",34,9
+"Pocillopora","Chaetodon.lunulatus","Lagoon","2020",-0.1282505232906,-0.727439295302929,0.41843034830822,"n","Stable","n",34,9
+"Pocillopora","Chaetodon.lunulatus","Sheltered","2011",-0.182066466238872,-0.662677074330645,0.268217049096165,"n","Stable","n",38,10
+"Pocillopora","Chaetodon.lunulatus","Sheltered","2015/2017",0.0330934620562426,-0.830682819008956,0.911567186857667,"n","Stable","n",38,10
+"Pocillopora","Chaetodon.lunulatus","Sheltered","2020",-0.276063229008795,-0.773802859677517,0.163877538685256,"n","Stable","n",38,10
+"Pocillopora","Chaetodon.lunulatus","Oblique","2011",0.23420590880605,-0.0698281546546013,0.545962658399731,"n","Stable","n",38,6
+"Pocillopora","Chaetodon.lunulatus","Oblique","2015/2017",0.333235652185822,-0.191417782288681,0.842223204024947,"n","Stable","n",38,6
+"Pocillopora","Chaetodon.lunulatus","Oblique","2020",-0.0443803815269003,-0.573424713570944,0.436760262008079,"n","Stable","n",38,6
+"Pocillopora","Chaetodon.lunulatus","Exposed","2011",0.158629824988022,-0.106156745757062,0.412751409219254,"n","Stable","n",31,1
+"Pocillopora","Chaetodon.lunulatus","Exposed","2015/2017",0.316798123683072,-0.656769282031291,1.29203410574632,"n","Stable","n",31,1
+"Pocillopora","Chaetodon.lunulatus","Exposed","2020",0.618487551075573,-0.824943408370075,2.23310431806743,"n","Stable","n",31,1
+"Pocillopora","Chrysiptera.talboti","Sheltered","2011",0.266562407144075,-0.786724367660725,1.29973255921536,"n","Stable","n",10,2
+"Pocillopora","Chrysiptera.talboti","Sheltered","2015/2017",0.153644832199831,-1.33661584718786,1.59332623841607,"n","Stable","n",10,2
+"Pocillopora","Chrysiptera.talboti","Sheltered","2020",-0.0175242277919855,-1.74485385109691,1.6106689118015,"n","Stable","n",10,2
+"Pocillopora","Chrysiptera.talboti","Oblique","2011",-0.398269539021858,-1.40795203227356,0.53354818616765,"n","Stable","n",13,1
+"Pocillopora","Chrysiptera.talboti","Oblique","2015/2017",-0.686708458284538,-1.82987171359633,0.456130257467635,"n","Stable","n",13,1
+"Pocillopora","Chrysiptera.talboti","Oblique","2020",0.667371908004108,-0.433148084444952,1.80792676862622,"n","Stable","n",13,1
+"Pocillopora","Chrysiptera.talboti","Exposed","2011",0.534165788198196,0.0291226715578432,1.01525201139128,"+","Weaker","+",20,4
+"Pocillopora","Chrysiptera.talboti","Exposed","2015/2017",0.40887454916108,-0.792831390331482,1.58958355899262,"n","Weaker","+",20,4
+"Pocillopora","Chrysiptera.talboti","Exposed","2020",0.475139282466828,-1.25496484733617,2.24619212857078,"n","Weaker","+",20,4
+"Pocillopora","Hemigymnus.fasciatus","Oblique","2011",0.160409137276632,-0.627147162901963,0.905460791345575,"n","Stable","n",9,2
+"Pocillopora","Hemigymnus.fasciatus","Oblique","2015/2017",-0.156161583246262,-1.40330272328622,1.04457111347666,"n","Stable","n",9,2
+"Pocillopora","Hemigymnus.fasciatus","Oblique","2020",0.0547789631479704,-1.39165798593081,1.55906190261895,"n","Stable","n",9,2
+"Pocillopora","Hemigymnus.fasciatus","Exposed","2011",0.441707766015495,0.0787286874759161,0.813177140253202,"+","Weaker","+",20,6
+"Pocillopora","Hemigymnus.fasciatus","Exposed","2015/2017",0.446102243631786,-0.720401892526098,1.64246781916914,"n","Weaker","+",20,6
+"Pocillopora","Hemigymnus.fasciatus","Exposed","2020",-0.338387458482695,-1.77050438474933,1.28060852569564,"n","Weaker","+",20,6
+"Pocillopora","Naso.annulatus","Oblique","2011",0.492839046977877,-0.82779318146621,1.68781498637985,"n","Stable","n",7,2
+"Pocillopora","Naso.annulatus","Oblique","2015/2017",0.447665765592715,-1.27937127583264,2.07955640411376,"n","Stable","n",7,2
+"Pocillopora","Naso.annulatus","Oblique","2020",1.09945758680551,-0.999075933584002,3.14482804865344,"n","Stable","n",7,2
+"Acropora","Chlorurus.spilurus","Lagoon","2011",-1.17851552642749,-1.96789477687639,-0.424639100918,"-","Weaker","-",32,7
+"Acropora","Chlorurus.spilurus","Lagoon","2015/2017",-0.996824463675751,-2.29008056569847,0.304850580660229,"n","Weaker","-",32,7
+"Acropora","Chlorurus.spilurus","Lagoon","2020",-1.08444564922475,-2.97241844068151,0.758360595651311,"n","Weaker","-",32,7
+"Acropora","Chlorurus.spilurus","Sheltered","2011",0.0292982244672459,-0.355956516069,0.34627728593648,"n","Stronger","+",38,8
+"Acropora","Chlorurus.spilurus","Sheltered","2015/2017",0.613582385723656,-0.345683529821514,1.49733146781591,"n","Stronger","+",38,8
+"Acropora","Chlorurus.spilurus","Sheltered","2020",0.497494057802605,0.055053698248571,0.95506818916715,"+","Stronger","+",38,8
+"Acropora","Chlorurus.spilurus","Oblique","2011",-0.366545002019143,-0.744624058104705,-0.019554706351073,"-","Weaker","-",46,10
+"Acropora","Chlorurus.spilurus","Oblique","2015/2017",-0.0968171136337524,-1.01876031672714,0.805917500830446,"n","Weaker","-",46,10
+"Acropora","Chlorurus.spilurus","Oblique","2020",-0.126577356815333,-0.699724928603814,0.468001349948622,"n","Weaker","-",46,10
+"Acropora","Chlorurus.spilurus","Exposed","2011",-0.258357949616011,-0.696076393666431,0.173196075665714,"n","Bounce back","n - n",56,11
+"Acropora","Chlorurus.spilurus","Exposed","2015/2017",-1.20513686952205,-2.41563061921681,-0.0960668187076976,"-","Bounce back","n - n",56,11
+"Acropora","Chlorurus.spilurus","Exposed","2020",-0.0820433558672393,-0.353982922456453,0.185559069404349,"n","Bounce back","n - n",56,11
+"Acropora","Scarus.niger","Lagoon","2011",-0.180242146065726,-1.10306688828143,0.690826612261446,"n","Stable","n",39,4
+"Acropora","Scarus.niger","Lagoon","2015/2017",0.801831461907158,-0.408586956712924,2.0949565616109,"n","Stable","n",39,4
+"Acropora","Scarus.niger","Lagoon","2020",0.340082421532081,-1.35105989786274,1.99641365415272,"n","Stable","n",39,4
+"Acropora","Scarus.niger","Sheltered","2011",0.0798538989422062,-0.626687638974488,0.937684074945025,"n","Stable","n",37,7
+"Acropora","Scarus.niger","Sheltered","2015/2017",0.485827294993682,-0.575261678359446,1.57630049920056,"n","Stable","n",37,7
+"Acropora","Scarus.niger","Sheltered","2020",0.00169921891649725,-0.49178018224697,0.545840533931056,"n","Stable","n",37,7
+"Acropora","Scarus.niger","Oblique","2011",0.334899944433195,-0.0895797463399504,0.747336182131733,"n","Stable","n",44,5
+"Acropora","Scarus.niger","Oblique","2015/2017",-0.154872262355708,-1.04752581045233,0.744879110872773,"n","Stable","n",44,5
+"Acropora","Scarus.niger","Oblique","2020",0.607699428252235,-0.0578549462400133,1.21797262198211,"n","Stable","n",44,5
+"Acropora","Scarus.niger","Exposed","2011",0.298330880957267,0.0615599314444353,0.553901645038195,"+","Bounce back","+ n +",69,11
+"Acropora","Scarus.niger","Exposed","2015/2017",-0.557242491486425,-1.59397128220604,0.496168670186876,"n","Bounce back","+ n +",69,11
+"Acropora","Scarus.niger","Exposed","2020",0.976940340902667,0.305081416085045,1.62737109394482,"+","Bounce back","+ n +",69,11
+"Acropora","Siganus.doliatus","Lagoon","2011",-0.216780955423135,-0.805639067206414,0.367715728361077,"n","Stable","n",36,7
+"Acropora","Siganus.doliatus","Lagoon","2015/2017",-0.277417143138161,-1.52258011047047,0.903273127127164,"n","Stable","n",36,7
+"Acropora","Siganus.doliatus","Lagoon","2020",0.0809028050099616,-1.58599633970942,1.81875617490937,"n","Stable","n",36,7
+"Acropora","Siganus.doliatus","Sheltered","2011",-0.104267357555328,-0.54078758499611,0.299253409430321,"n","Stable","n",71,15
+"Acropora","Siganus.doliatus","Sheltered","2015/2017",-0.687963382097469,-1.6329242318796,0.14836280096074,"n","Stable","n",71,15
+"Acropora","Siganus.doliatus","Sheltered","2020",-0.1553858271486,-0.4359535706717,0.112093264410191,"n","Stable","n",71,15
+"Acropora","Siganus.doliatus","Oblique","2011",0.408120926432422,0.20015871276712,0.616266555394873,"+","Weaker","+",48,9
+"Acropora","Siganus.doliatus","Oblique","2015/2017",0.137467801684919,-0.716164986667991,0.973849253072842,"n","Weaker","+",48,9
+"Acropora","Siganus.doliatus","Oblique","2020",0.401912712265544,-0.0908328050662703,0.878345377383823,"n","Weaker","+",48,9
+"Acropora","Siganus.doliatus","Exposed","2011",-0.0195536705886406,-0.438534204331631,0.397046154593795,"n","Stable","n",59,14
+"Acropora","Siganus.doliatus","Exposed","2015/2017",-0.452523460745357,-1.65914676157809,0.755079848559717,"n","Stable","n",59,14
+"Acropora","Siganus.doliatus","Exposed","2020",0.0805850773417869,-0.150282760582854,0.325908436338977,"n","Stable","n",59,14
+"Acropora","Centropyge.bicolor","Lagoon","2011",-0.40204465151489,-1.68626471084161,0.736084208088528,"n","Stable","n",18,4
+"Acropora","Centropyge.bicolor","Lagoon","2015/2017",-0.697170791197606,-2.43323834635629,0.901236034191115,"n","Stable","n",18,4
+"Acropora","Centropyge.bicolor","Lagoon","2020",-0.766916895725247,-2.80214603343109,1.62810154206348,"n","Stable","n",18,4
+"Acropora","Centropyge.bicolor","Sheltered","2011",0.142049344409426,-0.162713100172027,0.48011718913267,"n","Stable","n",52,13
+"Acropora","Centropyge.bicolor","Sheltered","2015/2017",0.0518594400640645,-0.997583035719146,1.18566137000283,"n","Stable","n",52,13
+"Acropora","Centropyge.bicolor","Sheltered","2020",-0.264733272310458,-0.535841121753492,0.0236399682295314,"n","Stable","n",52,13
+"Acropora","Centropyge.bicolor","Oblique","2011",-0.0189867984887152,-0.300078742701771,0.250471043339985,"n","Stable","n",52,14
+"Acropora","Centropyge.bicolor","Oblique","2015/2017",-0.248733823528262,-1.26175890406498,0.865229349794788,"n","Stable","n",52,14
+"Acropora","Centropyge.bicolor","Oblique","2020",-0.371582116414961,-0.768502416636693,0.036350197031993,"n","Stable","n",52,14
+"Acropora","Centropyge.bicolor","Exposed","2011",-0.325689337651316,-0.722683753027354,0.0589948604273332,"n","Stable","n",56,10
+"Acropora","Centropyge.bicolor","Exposed","2015/2017",-0.495170778130007,-1.72341329755224,0.694758449771143,"n","Stable","n",56,10
+"Acropora","Centropyge.bicolor","Exposed","2020",-0.0371515309160619,-0.363871217754081,0.286940163665236,"n","Stable","n",56,10
+"Acropora","Chaetodon.vagabundus","Lagoon","2011",-1.59223416476152,-2.99015685949357,-0.196850960746502,"-","Stable","-",25,2
+"Acropora","Chaetodon.vagabundus","Lagoon","2015/2017",-1.89178951820391,-3.61074158079958,-0.0974278444812029,"-","Stable","-",25,2
+"Acropora","Chaetodon.vagabundus","Lagoon","2020",-2.34274136089869,-4.47275780457909,-0.246476069592973,"-","Stable","-",25,2
+"Acropora","Chaetodon.vagabundus","Sheltered","2011",0.168379223728012,-0.140212416455029,0.471821187152273,"n","Stable","n",55,13
+"Acropora","Chaetodon.vagabundus","Sheltered","2015/2017",-0.0110811246054492,-1.09107092566069,1.1551604055814,"n","Stable","n",55,13
+"Acropora","Chaetodon.vagabundus","Sheltered","2020",-0.0763968632472732,-0.420978197012118,0.270204698029829,"n","Stable","n",55,13
+"Acropora","Chaetodon.vagabundus","Oblique","2011",0.139578027840513,-0.227800991462459,0.478243786640633,"n","Stronger","+",36,8
+"Acropora","Chaetodon.vagabundus","Oblique","2015/2017",0.0243810528792967,-1.05630212736602,1.08330576020774,"n","Stronger","+",36,8
+"Acropora","Chaetodon.vagabundus","Oblique","2020",0.747601604728954,0.148366411398001,1.27624466907974,"+","Stronger","+",36,8
+"Acropora","Chaetodon.vagabundus","Exposed","2011",-0.511452775037863,-1.10570852637602,0.0900945142388991,"n","Stable","n",39,6
+"Acropora","Chaetodon.vagabundus","Exposed","2015/2017",-0.557298460618567,-1.82422509522635,0.643768059116326,"n","Stable","n",39,6
+"Acropora","Chaetodon.vagabundus","Exposed","2020",0.35643766603455,-0.102049816336375,0.802767292280748,"n","Stable","n",39,6
+"Acropora","Coris.batuensis","Lagoon","2011",-0.202331625430668,-1.0498603565693,0.679270299005964,"n","Stable","n",30,6
+"Acropora","Coris.batuensis","Lagoon","2015/2017",0.210338816831859,-1.15784154338303,1.53670733458102,"n","Stable","n",30,6
+"Acropora","Coris.batuensis","Lagoon","2020",-0.0959342909806886,-1.72920263226035,1.53672265438951,"n","Stable","n",30,6
+"Acropora","Coris.batuensis","Sheltered","2011",-0.179939457223398,-0.873190730676129,0.516755123296662,"n","Stronger","-",60,10
+"Acropora","Coris.batuensis","Sheltered","2015/2017",-0.183448962389767,-1.30038930367976,0.861075746008225,"n","Stronger","-",60,10
+"Acropora","Coris.batuensis","Sheltered","2020",-0.513355653658375,-0.854848896007525,-0.184124914123117,"-","Stronger","-",60,10
+"Acropora","Coris.batuensis","Oblique","2011",0.280044561050251,-0.154896102158546,0.690963803967293,"n","Stable","n",36,7
+"Acropora","Coris.batuensis","Oblique","2015/2017",-0.61240294204826,-1.69734519064269,0.413463035596465,"n","Stable","n",36,7
+"Acropora","Coris.batuensis","Oblique","2020",0.150886174481752,-0.342751509138225,0.618871688283207,"n","Stable","n",36,7
+"Acropora","Coris.batuensis","Exposed","2011",-0.0827619531680947,-0.396649108758993,0.221109995389838,"n","Stable","n",49,12
+"Acropora","Coris.batuensis","Exposed","2015/2017",-0.365092050412983,-1.55199203644048,0.739239873765541,"n","Stable","n",49,12
+"Acropora","Coris.batuensis","Exposed","2020",-0.323951617890377,-1.14986293202946,0.551792819373986,"n","Stable","n",49,12
+"Acropora","Labroides.dimidiatus","Lagoon","2011",-0.0127810571860612,-0.306179709969115,0.223955468831321,"n","Stable","n",49,10
+"Acropora","Labroides.dimidiatus","Lagoon","2015/2017",0.306901225125372,-0.674417390046074,1.32093034362629,"n","Stable","n",49,10
+"Acropora","Labroides.dimidiatus","Lagoon","2020",0.723662049023894,-0.799657146448965,2.39213356568661,"n","Stable","n",49,10
+"Acropora","Labroides.dimidiatus","Sheltered","2011",-0.379602342355393,-0.908559363988616,0.0961338642102874,"n","Stable","n",69,14
+"Acropora","Labroides.dimidiatus","Sheltered","2015/2017",0.0183479416472975,-0.799709947883457,0.851930324918328,"n","Stable","n",69,14
+"Acropora","Labroides.dimidiatus","Sheltered","2020",-0.128366266958909,-0.449058637839926,0.178525013069248,"n","Stable","n",69,14
+"Acropora","Labroides.dimidiatus","Oblique","2011",-0.355044976127711,-0.661791329064272,-0.0528728412401733,"-","Weaker","-",49,13
+"Acropora","Labroides.dimidiatus","Oblique","2015/2017",-0.219444769533893,-1.1174754384316,0.693480172483703,"n","Weaker","-",49,13
+"Acropora","Labroides.dimidiatus","Oblique","2020",0.13520488109803,-0.281342964377586,0.533795179381741,"n","Weaker","-",49,13
+"Acropora","Labroides.dimidiatus","Exposed","2011",-0.984860851262316,-1.49848560832709,-0.492509568185028,"-","Weaker","-",75,15
+"Acropora","Labroides.dimidiatus","Exposed","2015/2017",-1.08184005131404,-2.21153102433914,0.140544653479253,"n","Weaker","-",75,15
+"Acropora","Labroides.dimidiatus","Exposed","2020",-0.0674892316972047,-0.260530171045161,0.125308868527441,"n","Weaker","-",75,15
+"Acropora","Parupeneus.barberinus","Lagoon","2011",-0.447958325714904,-1.41252408642643,0.41865584689279,"n","Stable","n",15,3
+"Acropora","Parupeneus.barberinus","Lagoon","2015/2017",-0.110190670314958,-1.6467817644718,1.45253452749148,"n","Stable","n",15,3
+"Acropora","Parupeneus.barberinus","Lagoon","2020",-1.19130997491062,-3.16134039237522,0.786211738678503,"n","Stable","n",15,3
+"Acropora","Parupeneus.barberinus","Sheltered","2011",0.225258524178802,-0.182589634468258,0.675146879379724,"n","Stable","n",17,4
+"Acropora","Parupeneus.barberinus","Sheltered","2015/2017",0.489541395154238,-0.681198518094014,1.76254143668905,"n","Stable","n",17,4
+"Acropora","Parupeneus.barberinus","Sheltered","2020",-0.012525335710723,-0.823023628784142,0.956944088043997,"n","Stable","n",17,4
+"Acropora","Parupeneus.barberinus","Oblique","2011",0.653073103935512,0.296413117457973,1.00987887935656,"+","Weaker","+",18,2
+"Acropora","Parupeneus.barberinus","Oblique","2015/2017",0.816320725689857,-0.367165693228628,2.02094146684382,"n","Weaker","+",18,2
+"Acropora","Parupeneus.barberinus","Oblique","2020",0.148244883216964,-0.949732416424752,1.14255270768325,"n","Weaker","+",18,2
+"Acropora","Parupeneus.barberinus","Exposed","2011",0.0518367721869426,-0.627814819979733,0.72418648395751,"n","Stable","n",16,2
+"Acropora","Parupeneus.barberinus","Exposed","2015/2017",0.147638277352449,-1.20770302007066,1.45139595334282,"n","Stable","n",16,2
+"Acropora","Parupeneus.barberinus","Exposed","2020",-0.804458369908081,-2.35466662538181,0.600183192569489,"n","Stable","n",16,2
+"Acropora","Dascyllus.reticulatus","Sheltered","2011",0.302122868484974,-0.262328855025771,0.85790846462578,"n","Stronger","-",25,3
+"Acropora","Dascyllus.reticulatus","Sheltered","2015/2017",0.595442960754353,-0.69335846177654,1.97366027049554,"n","Stronger","-",25,3
+"Acropora","Dascyllus.reticulatus","Sheltered","2020",-0.50471332912249,-0.973063558499462,-0.0873215650946122,"-","Stronger","-",25,3
+"Acropora","Dascyllus.reticulatus","Oblique","2011",0.402154494350952,-0.440921851170287,1.33376847625141,"n","Stronger","-",18,2
+"Acropora","Dascyllus.reticulatus","Oblique","2015/2017",0.650735436066376,-0.84023397964728,2.16003092195322,"n","Stronger","-",18,2
+"Acropora","Dascyllus.reticulatus","Oblique","2020",-1.536306854079,-2.69615407774722,-0.373944135618217,"-","Stronger","-",18,2
+"Acropora","Dascyllus.reticulatus","Exposed","2011",0.0464906184644966,-0.939372574268759,0.883694983726627,"n","Stable","n",21,4
+"Acropora","Dascyllus.reticulatus","Exposed","2015/2017",0.614558199513939,-0.945550283295688,2.12235111640845,"n","Stable","n",21,4
+"Acropora","Dascyllus.reticulatus","Exposed","2020",-1.14834337065671,-2.61206449318752,0.555807256490198,"n","Stable","n",21,4
+"Fire.coral","Abudefduf.whitleyi","Exposed","2011",-0.896751241937973,-1.88204302445547,0.0900800288526264,"n","Stable","n",19,2
+"Fire.coral","Abudefduf.whitleyi","Exposed","2015/2017",-0.401548008139184,-1.51207237047225,0.777435823764307,"n","Stable","n",19,2
+"Fire.coral","Abudefduf.whitleyi","Exposed","2020",-0.859046061980293,-2.08626059437,0.407075928124357,"n","Stable","n",19,2
+"Fire.coral","Bodianus.mesothorax","Exposed","2011",0.870471453944186,0.223700060425188,1.53360806695488,"+","Weaker","+",17,2
+"Fire.coral","Bodianus.mesothorax","Exposed","2015/2017",0.877943146700863,-0.0599172028795039,1.87600089131485,"n","Weaker","+",17,2
+"Fire.coral","Bodianus.mesothorax","Exposed","2020",0.427181563321802,-1.31386696547395,2.0646541913585,"n","Weaker","+",17,2
+"Fire.coral","Pomacentrus.coelestis","Oblique","2011",-0.69799932525928,-1.88813280869294,0.59465762463401,"n","Stable","n",18,5
+"Fire.coral","Pomacentrus.coelestis","Oblique","2015/2017",-1.387247289566,-2.93234526500038,0.323393452452919,"n","Stable","n",18,5
+"Fire.coral","Pomacentrus.coelestis","Oblique","2020",0.212154577900944,-0.458359555974539,0.813255912157615,"n","Stable","n",18,5
+"Fire.coral","Pomacentrus.coelestis","Exposed","2011",1.74838082554251,1.34453215122062,2.12258706715636,"+","Weaker","+",32,6
+"Fire.coral","Pomacentrus.coelestis","Exposed","2015/2017",0.775851298216926,-0.123412633854329,1.6838073433338,"n","Weaker","+",32,6
+"Fire.coral","Pomacentrus.coelestis","Exposed","2020",1.38938933953518,-0.337540172214403,3.21074978949719,"n","Weaker","+",32,6
+"Dipsastraea","Acanthurus.lineatus","Oblique","2011",-0.123988959842526,-1.10844706034845,0.782103259131532,"n","Stable","n",13,1
+"Dipsastraea","Acanthurus.lineatus","Oblique","2015/2017",-0.182360413572288,-0.549888902002451,0.187172229760115,"n","Stable","n",13,1
+"Dipsastraea","Acanthurus.lineatus","Oblique","2020",-0.497702792046432,-1.36400886064553,0.349206735178541,"n","Stable","n",13,1
+"Dipsastraea","Chaetodon.citrinellus","Sheltered","2011",0.112141464262023,-0.362776966107788,0.607199056758873,"n","Stable","n",28,4
+"Dipsastraea","Chaetodon.citrinellus","Sheltered","2015/2017",0.355473450710312,-0.204855330685035,0.943941345260846,"n","Stable","n",28,4
+"Dipsastraea","Chaetodon.citrinellus","Sheltered","2020",-0.551953405729898,-1.87621240851839,0.733912716160773,"n","Stable","n",28,4
+"Dipsastraea","Chaetodon.citrinellus","Oblique","2011",0.721802910162226,-0.0933363498135975,1.51969522234356,"n","Stable","n",12,2
+"Dipsastraea","Chaetodon.citrinellus","Oblique","2015/2017",0.428267780551763,-0.265288148314966,1.09665751730762,"n","Stable","n",12,2
+"Dipsastraea","Chaetodon.citrinellus","Oblique","2020",0.652953651455016,-0.77297841478844,2.21369726348917,"n","Stable","n",12,2
+"Dipsastraea","Chaetodon.citrinellus","Exposed","2011",0.720857324187259,0.0713008201898901,1.3264068642213,"+","Weaker","+",13,4
+"Dipsastraea","Chaetodon.citrinellus","Exposed","2015/2017",0.696120126674991,-0.408608205235694,1.71789283020225,"n","Weaker","+",13,4
+"Dipsastraea","Chaetodon.citrinellus","Exposed","2020",0.149326074679302,-0.594171451538386,0.809087082654088,"n","Weaker","+",13,4
+"Acanthastrea","Scarus.rivulatus","Sheltered","2011",0.275113285336023,-0.039462607714313,0.606673078218591,"n","Stronger","+",57,13
+"Acanthastrea","Scarus.rivulatus","Sheltered","2015/2017",0.73645897142047,0.432290358622254,1.06543972971326,"+","Stronger","+",57,13
+"Acanthastrea","Scarus.rivulatus","Sheltered","2020",0.38029701150755,0.0576470238393085,0.709995836446069,"+","Stronger","+",57,13
+"Isopora","Chaetodon.baronessa","Sheltered","2011",0.217903318313025,0.0180049964555451,0.421886722046878,"+","Weaker","+",23,6
+"Isopora","Chaetodon.baronessa","Sheltered","2015/2017",0.673170623649291,-0.328722101895053,1.71692041772512,"n","Weaker","+",23,6
+"Isopora","Chaetodon.baronessa","Sheltered","2020",-0.123332429093679,-2.05443259110734,1.75727492759012,"n","Weaker","+",23,6
+"Goniopora","Parupeneus.cyclostomus","Sheltered","2011",-0.414486378314166,-1.72845311098365,0.812787035291381,"n","Stable","n",15,4
+"Goniopora","Parupeneus.cyclostomus","Sheltered","2015/2017",-0.199558751314873,-1.43617971252885,0.949612954555604,"n","Stable","n",15,4
+"Goniopora","Parupeneus.cyclostomus","Sheltered","2020",-1.0601772516395,-3.03390423897457,0.43188830790578,"n","Stable","n",15,4
+"Goniopora","Parupeneus.cyclostomus","Oblique","2011",0.376433092289727,-0.162730010682765,0.915414140137102,"n","Stable","n",10,3
+"Goniopora","Parupeneus.cyclostomus","Oblique","2015/2017",0.217455839313495,-1.10392991770408,1.69890576317027,"n","Stable","n",10,3
+"Goniopora","Parupeneus.cyclostomus","Oblique","2020",0.140633005765407,-1.75167615700769,2.06907581116701,"n","Stable","n",10,3
+"Goniopora","Parupeneus.cyclostomus","Exposed","2011",0.123331332268147,-1.05219284498991,1.26713234179147,"n","Stable","n",10,1
+"Goniopora","Parupeneus.cyclostomus","Exposed","2015/2017",0.374573325649532,-0.735661613082058,1.58773622412022,"n","Stable","n",10,1
+"Goniopora","Parupeneus.cyclostomus","Exposed","2020",0.213900311078532,-1.35330288771843,1.84581431571178,"n","Stable","n",10,1
+"Pavona","Lutjanus.fulviflamma","Sheltered","2011",-0.252572342717161,-2.09914588320062,1.7340252948608,"n","Stable","n",5,1
+"Pavona","Lutjanus.fulviflamma","Sheltered","2015/2017",-0.278665328379632,-2.61425714839768,2.02372441197956,"n","Stable","n",5,1
+"Pavona","Lutjanus.fulviflamma","Sheltered","2020",-0.315085305842343,-3.08145054043854,2.32733842588041,"n","Stable","n",5,1
+"Pavona","Lutjanus.fulviflamma","Oblique","2011",0.903923911127326,-0.317503329574379,2.0746743763878,"n","Bounce back","n + n",8,1
+"Pavona","Lutjanus.fulviflamma","Oblique","2015/2017",1.69452919977859,0.57077612998285,2.86314700121097,"+","Bounce back","n + n",8,1
+"Pavona","Lutjanus.fulviflamma","Oblique","2020",0.336609219081337,-0.465195591471684,1.12861100264229,"n","Bounce back","n + n",8,1
+"Pavona","Lutjanus.fulviflamma","Exposed","2011",0.416185225958649,-0.299528600470126,1.09097371394675,"n","Stronger","+",22,3
+"Pavona","Lutjanus.fulviflamma","Exposed","2015/2017",-0.0138438416991166,-0.448475848147211,0.431853718764096,"n","Stronger","+",22,3
+"Pavona","Lutjanus.fulviflamma","Exposed","2020",1.38646354535374,0.521856277484119,2.10272801615247,"+","Stronger","+",22,3

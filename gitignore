@@ -1,0 +1,17 @@
+# Large fitted-model caches (recreated by the scripts)
+outputs/brms_*/
+outputs/**/models/
+outputs/**/model_slopes/
+outputs/**/cache/
+outputs/**/*.rds
+outputs/**/*.RData
+
+# Large image duplicates (PDF/PNG versions are committed)
+outputs/**/*.tif
+outputs/**/*.tiff
+
+# Local working files
+.Rproj.user/
+.Rhistory
+.RData
+*.diff

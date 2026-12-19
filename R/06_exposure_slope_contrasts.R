@@ -6,14 +6,16 @@
 # (BRT-influential coral genera, from script 05);
 # set BRT_PAIRS_ONLY <- FALSE to fit every fish species x coral genus instead (hours).
 #
-# Outputs (outputs/inla_exposure_slopes/):
+# Outputs (outputs/inla_exposure_slopes_counts/):
 #   all_exposure_slope_contrasts.csv                              every fitted contrast
 #   significant_exposure_slope_differences_descending.csv         contrasts whose 95% CrI excludes zero
 #   skipped_pairs.csv                                             fish x coral pairs not fitted, and why
 #   Exposure_contrasts_heatmap.pdf
 #
-# Response: fish density (individuals per 1000 m2; integer-valued, counts x 4 or 20), as in the original analysis
-# Model:    fish ~ 1 + Exposure + coral_sc + coral_sc:Exposure + f(SiteTransect, iid), family nbinomial
+# Response: raw fish counts per transect (density / 4 for the 5 m belt, / 20 for the 1 m belt; see to_counts() in 00_setup.R),
+#           with log(surveyed area in units of 1000 m2) as an offset, so coefficients stay on the per-1000 m2 scale.
+#           (Set COUNT_MODEL <- FALSE to reproduce the original analysis on density values.)
+# Model:    fish ~ 1 + Exposure + coral_sc + coral_sc:Exposure + offset(log(area_1000)) + f(SiteTransect, iid), family nbinomial
 #           (SiteTransect = one ID per transect position: site, depth stratum and transect number)
 #           (coral_sc = coral cover standardised within each model: mean 0, SD 1)
 # Run time: minutes for the BRT pairs (hours for all pairs). Fitted models are saved and re-used on later runs.
@@ -27,7 +29,8 @@ source("R/00_setup.R")
 require_pkgs(c("INLA"))
 library(INLA)
 
-res_dir <- "inla_exposure_slopes"
+COUNT_MODEL <- TRUE   # TRUE: raw counts + area offset (revision); FALSE: density values (original submission)
+res_dir <- if (COUNT_MODEL) "inla_exposure_slopes_counts" else "inla_exposure_slopes"   # separate folders, so cached models are not mixed
 model_dir <- dirname(out_path(res_dir, "models", ".keep"))
 
 # ---- Settings (as in the Methods) ---------------------------------------------
@@ -38,7 +41,7 @@ MIN_CORAL_UNIQUE <- 2     # minimum distinct coral cover values
 MIN_NONZERO_LEVEL <- 5    # per exposure level: minimum non-zero fish records ...
 MIN_ROWS_LEVEL   <- 3     # ... and minimum observations ...
 MIN_CORAL_UNIQUE_LEVEL <- 2   # ... and distinct coral cover values; failing levels are dropped
-NSAMP            <- 400   # posterior samples per model
+NSAMP            <- 4000  # posterior samples per model (400 in the original submission)
 BRT_PAIRS_ONLY   <- TRUE  # fit only the fish x coral pairs identified as influential in the BRTs
 set.seed(SEED_MASTER)
 
@@ -56,10 +59,14 @@ nested <- lizard |>
   select(Site, Exposure, Depth, Transect, SiteTransect, all_of(fish_cols), all_of(coral_cols)) |>
   pivot_longer(all_of(fish_cols),  names_to = "fish",  values_to = "fish_abundance") |>
   pivot_longer(all_of(coral_cols), names_to = "coral", values_to = "coral_abundance") |>
-  group_by(coral, fish) |> nest() |> ungroup() |>
+  group_by(fish) |>
+  mutate(belt_mult = belt_multiplier(fish_abundance)) |>     # 4 (5 m belt, 250 m2) or 20 (1 m belt, 50 m2), per species
+  ungroup() |>
+  group_by(coral, fish, belt_mult) |> nest() |> ungroup() |>
   mutate(label = paste0(fish, " _ ", coral),
-         data = purrr::map(data, \(d) d |>
-           mutate(fish_abundance = as.integer(round(fish_abundance)),
+         data = purrr::map2(data, belt_mult, \(d, m) d |>
+           mutate(fish_abundance = if (COUNT_MODEL) as.integer(round(fish_abundance / m)) else as.integer(round(fish_abundance)),
+                  area_1000 = if (COUNT_MODEL) 250 / m / 1000 else 1,   # 0.25 (5 m belt) or 0.05 (1 m belt); 1 = no offset
                   coral_abundance = suppressWarnings(as.numeric(coral_abundance)),
                   Exposure = factor(Exposure)) |>
            filter(!is.na(fish_abundance), !is.na(coral_abundance), !is.na(Exposure), !is.na(SiteTransect)) |>
@@ -103,7 +110,7 @@ fit_pair <- function(d, label) {
   file <- file.path(model_dir, paste0("model_", safe_file(label), ".rds"))
   if (file.exists(file)) return(readRDS(file))
   mod <- tryCatch(
-    inla(fish_abundance ~ 1 + Exposure + coral_sc + coral_sc:Exposure + f(SiteTransect, model = "iid"),
+    inla(fish_abundance ~ 1 + Exposure + coral_sc + coral_sc:Exposure + offset(log(area_1000)) + f(SiteTransect, model = "iid"),
          data = d, family = FAMILY, control.predictor = list(compute = FALSE),
          control.compute = list(config = TRUE), control.inla = list(strategy = "adaptive")),
     error = function(e) e)
@@ -185,4 +192,29 @@ if (nrow(contrasts_all) > 0) {
     theme_minimal() + theme(axis.text.y = element_text(size = 6, face = "italic"))
   ggsave(out_path(res_dir, "Exposure_contrasts_heatmap.pdf"), heat, width = 12, height = 8)
 }
+# ---- 8. Check for the reviewer reply ----------------------------------------------
+# Counts + offset versus the original density models (needs the original run in outputs/inla_exposure_slopes/)
+orig_file <- out_path("inla_exposure_slopes", "all_exposure_slope_contrasts.csv")
+if (COUNT_MODEL && file.exists(orig_file)) {
+  orig <- read.csv(orig_file)
+  cmp <- inner_join(orig |> select(fish, coral, contrast, mean_orig = mean, q025_orig = q025, q975_orig = q975),
+                    contrasts_all |> select(fish, coral, contrast, mean_new = mean, q025_new = q025, q975_new = q975),
+                    by = c("fish", "coral", "contrast")) |>
+    mutate(width_ratio = (q975_new - q025_new) / (q975_orig - q025_orig),
+           sig_orig = q025_orig > 0 | q975_orig < 0, sig_new = q025_new > 0 | q975_new < 0)
+  write.csv(cmp, out_path(res_dir, "comparison_counts_vs_density_contrasts.csv"), row.names = FALSE)
+  cmp_summary <- cmp |> summarise(
+    contrasts_in_both = n(), contrasts_original = nrow(orig), contrasts_new = nrow(contrasts_all),
+    correlation_of_mean_contrasts = cor(mean_orig, mean_new),
+    median_CrI_width_ratio_new_over_orig = median(width_ratio),
+    supported_original = sum(sig_orig), supported_new = sum(sig_new),
+    supported_in_both = sum(sig_orig & sig_new), lost_support = sum(sig_orig & !sig_new),
+    gained_support = sum(!sig_orig & sig_new),
+    same_direction_when_supported_in_both = sum(sig_orig & sig_new & sign(mean_orig) == sign(mean_new)))
+  write.csv(cmp_summary, out_path(res_dir, "comparison_counts_vs_density_summary.csv"), row.names = FALSE)
+  print(t(cmp_summary))
+} else if (COUNT_MODEL) {
+  message("Original results not found (", orig_file, "): run once with COUNT_MODEL <- FALSE to get the comparison.")
+}
+
 message("Done: ", nrow(contrasts_all), " contrasts (", nrow(significant), " with 95% CrI excluding zero)")

@@ -6,18 +6,19 @@
 #   2011 (pre-disturbance), 2015/2017 (disturbance; the average of the two years' slopes), 2020 (post-disturbance).
 # The three slopes are turned into a trajectory class, which gives the table used to draw Figure 6.
 #
-# Model (one per pair and exposure zone):   fish density ~ coral_sc * Year + (1 | SiteDepthTransect)
-#   fish density = the density values in the data file (counts per 1000 m2), zero-inflated Poisson
+# Model (one per pair and exposure zone):   fish count ~ coral_sc * Year + offset(log(area_1000)) + (1 | SiteDepthTransect)
+#   fish count   = raw counts per transect (density / 4 for the 5 m belt, / 20 for the 1 m belt), zero-inflated Poisson
+#   area_1000    = surveyed area in units of 1000 m2 (0.25 or 0.05), so coefficients stay on the per-1000 m2 scale
+#   (Set COUNT_MODEL <- FALSE to reproduce the original analysis on density values.)
 #   coral_sc     = coral cover standardised within each model (mean 0, SD 1)
 #   SiteDepthTransect = one ID per transect position (site, depth stratum and transect number)
 #   Priors: intercept normal(-2.3, 1.5); coefficients normal(0, 1); random-effect SD student-t(3, 0, 1.5); zero-inflation beta(1, 1)
-# Script 07b repeats the analysis on raw counts with a negative binomial model, as a check.
 #
-# Produces (outputs/temporal_slopes/):
+# Produces (outputs/temporal_slopes_counts/):
 #   pairs_used.csv                             the fish x coral pairs that were modelled
 #   fish_coral_relationship_change_table.csv   the table read by script 08 (same layout as the original table)
 #   period_slopes_long.csv                     slope, 95% interval and symbol for each period of every model
-#   comparison_with_original_table.csv         cell-by-cell comparison with the table in data/
+#   comparison_with_original_table.csv         cell-by-cell comparison with an earlier Figure 6 table, if one is placed in data/ (optional)
 #   threshold_sensitivity.csv                  cells retained at stricter minimum-data rules (for the Methods / reviewer reply)
 #   unclassified_patterns.csv                  patterns not covered by the rules below (check by hand)
 # Run time: many hours (88 pairs x 4 exposure zones). Each model's slopes are saved, so a stopped run can be restarted.
@@ -40,7 +41,8 @@ SEED   <- SEED_MASTER
 EXPOSURES    <- c("Lagoon", "Sheltered", "Oblique", "Exposed")
 TRAJECTORIES <- c("Stable", "Stronger", "Weaker", "Change", "Bounce back")
 
-res_dir   <- "temporal_slopes"
+COUNT_MODEL <- TRUE   # TRUE: raw counts + area offset (revision); FALSE: density values (original submission)
+res_dir   <- if (COUNT_MODEL) "temporal_slopes_counts" else "temporal_slopes"   # separate folders, so cached slopes are not mixed
 cache_dir <- dirname(out_path(res_dir, "model_slopes", ".keep"))
 set.seed(SEED)
 
@@ -52,6 +54,8 @@ lizard <- lizard |>
   mutate(Year = factor(Year), Exposure = as.character(Exposure),
          SiteDepthTransect = interaction(Site, Depth, Transect, sep = "-", drop = TRUE))
 stopifnot(all(pairs$fish %in% names(lizard)), all(pairs$coral %in% names(lizard)))
+# Belt multiplier per species, from the whole data set (4 = 5 m belt, 250 m2; 20 = 1 m belt, 50 m2)
+belt_mult <- vapply(unique(pairs$fish), \(f) belt_multiplier(lizard[[f]]), numeric(1))
 
 # ---- 2. Helpers ------------------------------------------------------------------
 # 95% highest-density interval of a vector of posterior draws
@@ -67,7 +71,10 @@ template_fit <- NULL
 # Slopes of the three periods (matrix of posterior draws) for one pair in one exposure zone; NULL if it cannot be fitted
 fit_slopes <- function(fish, coral, zone) {
   d <- lizard |> filter(Exposure == zone) |>
-    transmute(Year, SiteDepthTransect, y = as.integer(round(.data[[fish]])), coral = as.numeric(.data[[coral]])) |>
+    transmute(Year, SiteDepthTransect,
+              y = if (COUNT_MODEL) as.integer(round(.data[[fish]] / belt_mult[[fish]])) else as.integer(round(.data[[fish]])),
+              area_1000 = if (COUNT_MODEL) 250 / belt_mult[[fish]] / 1000 else 1,
+              coral = as.numeric(.data[[coral]])) |>
     filter(!is.na(y), !is.na(coral)) |> droplevels()
   period <- c("2011" = "2011", "2015" = "2015/2017", "2017" = "2015/2017", "2020" = "2020")[as.character(d$Year)]
   nz <- tapply(d$y > 0, period, sum)
@@ -79,7 +86,7 @@ fit_slopes <- function(fish, coral, zone) {
   # The Stan model is compiled once (first fit) and reused for every later pair, which saves most of the run time
   fit <- tryCatch({
     if (is.null(template_fit)) {
-      f1 <- brm(y ~ coral_sc * Year + (1 | SiteDepthTransect), data = d, family = fam, prior = priors,
+      f1 <- brm(y ~ coral_sc * Year + offset(log(area_1000)) + (1 | SiteDepthTransect), data = d, family = fam, prior = priors,
                 chains = CHAINS, iter = ITER, warmup = WARMUP, cores = min(CHAINS, parallel::detectCores()),
                 control = list(adapt_delta = 0.95, max_treedepth = 15), seed = SEED, refresh = 0, silent = 2)
       template_fit <<- f1; f1
@@ -175,6 +182,9 @@ read_table_long <- function(file) {
     tidyr::separate(name, c("zone", "trajectory"), sep = "\\|") |>
     transmute(coral = gsub(" ", ".", coral), fish = gsub(" ", ".", fish), zone, trajectory, cell = str_squish(value))
 }
+if (!file.exists(CHANGE_TABLE_FILE)) {
+  message("Original Figure 6 table not found (", CHANGE_TABLE_FILE, "); comparison with it skipped.")
+} else {
 original <- read_table_long(CHANGE_TABLE_FILE)
 cmp <- full_join(rename(original, original_trajectory = trajectory, original_cell = cell),
                  rename(distinct(cells, coral, fish, zone, trajectory, cell), new_trajectory = trajectory, new_cell = cell),
@@ -184,4 +194,26 @@ write.csv(cmp, out_path(res_dir, "comparison_with_original_table.csv"), row.name
 message("Cells in the original table: ", nrow(original), "; in the new table: ", nrow(cells),
         "; present in both: ", sum(!is.na(cmp$original_cell) & !is.na(cmp$new_cell)),
         "; same trajectory class: ", sum(cmp$same_class, na.rm = TRUE), "; identical cell: ", sum(cmp$same_cell, na.rm = TRUE))
+}
+# ---- 6. Counts + offset versus the original density models (needs the original run in outputs/temporal_slopes/) ----
+orig_file <- out_path("temporal_slopes", "period_slopes_long.csv")
+if (COUNT_MODEL && file.exists(orig_file)) {
+  key <- c("coral", "fish", "zone")
+  o <- read.csv(orig_file) |> distinct(coral, fish, zone, trajectory_orig = trajectory, cell_orig = cell)
+  n <- long |> distinct(coral, fish, zone, trajectory_new = trajectory, cell_new = cell)
+  sl <- inner_join(read.csv(orig_file) |> select(all_of(key), period, slope_orig = slope, lo_o = lower95, hi_o = upper95),
+                   long |> select(all_of(key), period, slope_new = slope, lo_n = lower95, hi_n = upper95),
+                   by = c(key, "period"))
+  cmp <- full_join(o, n, by = key)
+  write.csv(cmp, out_path(res_dir, "comparison_counts_vs_density_cells.csv"), row.names = FALSE)
+  summ <- tibble(cells_original = sum(!is.na(cmp$trajectory_orig)), cells_new = sum(!is.na(cmp$trajectory_new)),
+                 cells_in_both = sum(!is.na(cmp$trajectory_orig) & !is.na(cmp$trajectory_new)),
+                 same_trajectory = sum(cmp$trajectory_orig == cmp$trajectory_new, na.rm = TRUE),
+                 identical_cell = sum(cmp$trajectory_orig == cmp$trajectory_new & cmp$cell_orig == cmp$cell_new, na.rm = TRUE),
+                 correlation_of_period_slopes = cor(sl$slope_orig, sl$slope_new),
+                 median_interval_width_ratio_new_over_orig = median((sl$hi_n - sl$lo_n) / (sl$hi_o - sl$lo_o)))
+  write.csv(summ, out_path(res_dir, "comparison_counts_vs_density_summary.csv"), row.names = FALSE)
+  print(t(summ))
+  print(table(original = cmp$trajectory_orig, new = cmp$trajectory_new, useNA = "ifany"))
+}
 message("Done: table written to ", file.path(OUT_DIR, res_dir))

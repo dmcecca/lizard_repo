@@ -4,13 +4,12 @@
 # and the pattern of each fish-coral pair (e.g. Neutral, Positive-neutral, Negative-positive-negative).
 # Uses the slopes estimated by script 07, so Figure S4 and Figure 6 come from the same models and the same pairs.
 #
-# Input:   outputs/temporal_slopes/period_slopes_long.csv   (made by 07_temporal_slopes_brms.R)
+# Input:   outputs/temporal_slopes_counts/period_slopes_long.csv   (made by 07_temporal_slopes_brms.R)
 # Outputs (outputs/figureS4/):
 #   Figure_S4a_Fish-coral_slope_comparison_exposed.pdf, S4b oblique, S4c lagoon, S4d sheltered
 #   pattern_by_pair.csv             one row per pair and zone: the three symbols, the pattern, stable or not
 #   pattern_summary_by_zone.csv     number and percentage of pairs in each pattern, per zone
 #   stable_by_zone.csv              per zone: pairs with the same symbol in all three periods, and pairs in the Stable class of Figure 6
-#   comparison_with_hand_compiled.csv   pattern of each pair against the original hand-compiled figure (if data/figure_S3_hand_compiled_slopes.csv is present)
 # Patterns: each period's slope is + or - if its 95% interval excludes zero, otherwise n; repeated neighbours are merged
 #           (e.g. "+ n n" = Positive-neutral). Stable = Neutral, Positive or Negative in all three periods.
 # =============================================================================
@@ -22,7 +21,7 @@ source("R/00_setup.R")
 library(ggplot2)
 
 res_dir   <- "figureS4"
-in_file   <- out_path("temporal_slopes", "period_slopes_long.csv")
+in_file   <- out_path("temporal_slopes_counts", "period_slopes_long.csv")
 if (!file.exists(in_file)) stop("Run R/07_temporal_slopes_brms.R first (it makes ", in_file, ").", call. = FALSE)
 
 EXPOSURES <- c("Exposed", "Oblique", "Lagoon", "Sheltered")     # order of Figures S4a-d
@@ -56,14 +55,6 @@ stable_by_zone <- by_pair |> group_by(zone) |>
             percent_stable_class = round(100 * n_stable_class / pairs, 1))
 write.csv(stable_by_zone, out_path(res_dir, "stable_by_zone.csv"), row.names = FALSE)
 print(stable_by_zone)
-
-hand_file <- file.path("data", "figure_S3_hand_compiled_slopes.csv")
-if (file.exists(hand_file)) {
-  hand <- read.csv(hand_file, stringsAsFactors = FALSE) |> distinct(zone, coral, fish, hand_class)
-  cmp <- inner_join(by_pair, hand, by = c("zone", "coral", "fish")) |> mutate(same_pattern = pattern == hand_class)
-  write.csv(cmp, out_path(res_dir, "comparison_with_hand_compiled.csv"), row.names = FALSE)
-  message(nrow(cmp), " pairs are in both; ", round(100 * mean(cmp$same_pattern), 1), "% have the same pattern")
-}
 
 # ---- Figures S4a-d -------------------------------------------------------------------
 fig_names <- c(Exposed = "Figure_S4a_Fish-coral_slope_comparison_exposed.pdf",
