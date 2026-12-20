@@ -47,4 +47,4 @@ brms, emmeans, INLA, gbm, dismo, vegan, permute, dplyr, tidyr, purrr, tibble, st
 
 ## Data and code archive
 
-The data and code are archived on Zenodo: [DOI: 10.5281/zenodo.XXXXXXX](https://doi.org/10.5281/zenodo.XXXXXXX).
+The data and code are archived on Zenodo: [DOI: 10.5281/zenodo.25430873](https://doi.org/10.5281/zenodo.25430873).
