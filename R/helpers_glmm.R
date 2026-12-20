@@ -165,13 +165,16 @@ standardize_emm_df <- function(emm_obj) {
   df |> rename_with(~ "response", all_of(est)) |> rename_with(~ "lower", all_of(lo)) |> rename_with(~ "upper", all_of(hi))
 }
 
-# Population-level means (random effects excluded), response scale, 95% CrI.
+# Population-level means (random effects excluded), 95% CrI, as the expected value of the response
+# (posterior expected predictions). For Gamma models this is the usual back-transformed mean; for
+# hurdle-lognormal models it includes the probability of zero and the lognormal variance,
+# E[y] = (1 - hu) * exp(mu + sigma^2 / 2), so all panels are on the same biomass scale.
 get_emm_df <- function(model, label, level = 0.95) {
-  emm <- emmeans(model, ~ Year * Exposure, type = "response", re_formula = NA, level = level)
+  emm <- emmeans(model, ~ Year * Exposure, epred = TRUE, re_formula = NA, level = level)
   standardize_emm_df(emm) |> mutate(Model = label, Year = as.factor(Year), Exposure = as.factor(Exposure))
 }
 
-# compact = TRUE gives the smaller panels used for Fig S1
+# compact = TRUE gives the smaller panels used for Figure S2
 plot_emm <- function(emm_df, panel_title, y_lab, compact = FALSE) {
   s <- if (compact) 0.85 else 1
   ggplot(emm_df, aes(Year, response, colour = Exposure, group = Exposure)) +
@@ -180,7 +183,6 @@ plot_emm <- function(emm_df, panel_title, y_lab, compact = FALSE) {
     geom_errorbar(aes(ymin = lower, ymax = upper), width = 0.14, linewidth = 0.55 * s,
                   position = position_dodge(width = 0.22)) +
     scale_colour_manual(values = exposure_cols, drop = FALSE) +
-    { if (compact) scale_y_continuous(labels = function(x) ifelse(x < 0, "", x)) } +  # Fig S1: hide labels < 0
     labs(title = panel_title, x = "Year", y = y_lab, colour = "Exposure") +
     theme_classic(base_size = if (compact) 10.5 else 12) +
     theme(plot.title = element_text(face = "bold", size = if (compact) 10.5 else 12, hjust = 0),

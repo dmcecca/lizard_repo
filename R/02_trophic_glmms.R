@@ -45,7 +45,7 @@ save_table(build_contrast_table(models), file.path(res_dir, "Trophic_GLMM_contra
            caption = "Pairwise contrasts by Year and Exposure; RR [95% CrI]; EP = Pr(RR > 1).")
 
 # ---- 3b. Condensed contrasts among main categories (same layout as the fish-metric table) ----------
-# Column order and labels follow Figure S1 (defined in section 4 below, so build them here first).
+# Column order and labels follow Figure S2 (defined in section 4 below, so build them here first).
 fig_s1_labels <- c(B_Benthic.invertivore = "Benthic invertivore", B_Carnivore = "Carnivore", B_Omnivore = "Omnivore",
   B_Piscivore = "Piscivore", B_Planktivore = "Planktivore", B_Grazer = "Grazer - All", B_Detritivore = "Grazer - Detritivore",
   B_Cropper = "Grazer - Cropper", B_Browser = "Grazer - Browser", B_Scraper = "Grazer - Scraper", B_Excavator = "Excavator",
@@ -55,7 +55,7 @@ fig_s1_labels <- c(B_Benthic.invertivore = "Benthic invertivore", B_Carnivore = 
 save_main_effect_table(build_main_effect_long(models), file.path(res_dir, "Trophic_GLMM_main_effect_contrasts"),
   labels = fig_s1_labels[names(fig_s1_labels) %in% names(models)], caption = MAIN_EFFECT_CAPTION)
 
-# ---- 4. Figure S1: panel order and labels --------------------------------------
+# ---- 4. Figure S2: panel order and labels --------------------------------------
 # Published panel order (a-r), keyed on the data column name without the "B_" prefix.
 fig_s1 <- tibble::tribble(
   ~column,                       ~label,
@@ -79,15 +79,15 @@ fig_s1 <- tibble::tribble(
   "B_Facultative.corallivore",   "Facultative corallivore") # r
 
 missing <- setdiff(fig_s1$column, names(models))
-if (length(missing)) stop("Trophic columns not found for Fig S1: ", paste(missing, collapse = ", "))
+if (length(missing)) stop("Trophic columns not found for Fig S2: ", paste(missing, collapse = ", "))
 extra <- setdiff(names(models), fig_s1$column)
-if (length(extra)) message("Models not in published Fig S1 (skipped in the figure): ", paste(extra, collapse = ", "))
+if (length(extra)) message("Models not in published Fig S2 (skipped in the figure): ", paste(extra, collapse = ", "))
 
-# ---- 5. Figure S1: estimated marginal means ----------------------------------
+# ---- 5. Figure S2: estimated marginal means ----------------------------------
 panels <- purrr::map2(fig_s1$column, seq_len(nrow(fig_s1)), function(col, i) {
   plot_emm(get_emm_df(models[[col]], fig_s1$label[i]),
            panel_title = paste0(letters[i], ") ", fig_s1$label[i]),
-           y_lab = "Estimated mean biomass", compact = TRUE)
+           y_lab = "Mean biomass (kg 1000 m\u207b\u00b2)", compact = TRUE)
 })
 names(panels) <- fig_s1$column
 
@@ -100,4 +100,4 @@ panel_grid <- cowplot::plot_grid(plotlist = lapply(panels, \(p) p + theme(legend
 fig <- cowplot::plot_grid(panel_grid, legend_g, ncol = 2, rel_widths = c(0.88, 0.12))
 ggsave(out_path(res_dir, "EMM_trophic_groups_ALL_3col.pdf"), fig,
        width = 12, height = 3.1 * ceiling(length(panels) / 3), dpi = 600)
-message("Done: Figure S1 and Table S2 written to ", file.path(OUT_DIR, res_dir))
+message("Done: Figure S2 and Table S2 written to ", file.path(OUT_DIR, res_dir))
