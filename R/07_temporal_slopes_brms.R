@@ -73,7 +73,7 @@ fit_slopes <- function(fish, coral, zone) {
   d <- lizard |> filter(Exposure == zone) |>
     transmute(Year, SiteDepthTransect,
               y = if (COUNT_MODEL) as.integer(round(.data[[fish]] / belt_mult[[fish]])) else as.integer(round(.data[[fish]])),
-              area_1000 = if (COUNT_MODEL) 250 / belt_mult[[fish]] / 1000 else 1,
+              area_1000 = if (COUNT_MODEL) 1 / belt_mult[[fish]] else 1,   # 0.25 (5 m belt, 250 m2) or 0.05 (1 m belt, 50 m2)
               coral = as.numeric(.data[[coral]])) |>
     filter(!is.na(y), !is.na(coral)) |> droplevels()
   period <- c("2011" = "2011", "2015" = "2015/2017", "2017" = "2015/2017", "2020" = "2020")[as.character(d$Year)]
@@ -96,10 +96,19 @@ fit_slopes <- function(fish, coral, zone) {
     }},
     error = function(e) { message("  brms failed: ", conditionMessage(e)); NULL })
   if (is.null(fit)) return(NULL)
+  # Convergence diagnostics for this model (saved with the draws and summarised in convergence_summary.csv)
+  sm <- posterior::summarise_draws(posterior::as_draws_df(fit), "rhat", "ess_bulk", "ess_tail")
+  sm <- sm[grepl("^(b_|sd_|zi|Intercept)", sm$variable), ]
+  np <- brms::nuts_params(fit)
+  diag <- c(max_rhat = max(sm$rhat, na.rm = TRUE), min_ess_bulk = min(sm$ess_bulk, na.rm = TRUE),
+            min_ess_tail = min(sm$ess_tail, na.rm = TRUE),
+            divergent = sum(np$Value[np$Parameter == "divergent__"]))
   em <- emtrends(fit, ~ Year, var = "coral_sc")                    # slope for each year, link scale
   draws <- as.matrix(coda::as.mcmc(em))
   colnames(draws) <- levels(d$Year)
-  cbind(`2011` = draws[, "2011"], `2015/2017` = rowMeans(draws[, c("2015", "2017")]), `2020` = draws[, "2020"])
+  out <- cbind(`2011` = draws[, "2011"], `2015/2017` = rowMeans(draws[, c("2015", "2017")]), `2020` = draws[, "2020"])
+  attr(out, "diag") <- diag
+  out
 }
 
 # Trajectory class from the three symbols (+ positive, - negative, n neutral) and, for the same symbol throughout, the size of the slope
@@ -127,6 +136,7 @@ classify <- function(draws) {
 # ---- 3. Fit every pair in every exposure zone -------------------------------------
 jobs <- tidyr::crossing(pairs, zone = EXPOSURES) |> arrange(match(paste(coral, fish), paste(pairs$coral, pairs$fish)), match(zone, EXPOSURES))
 results <- vector("list", nrow(jobs))
+diags   <- vector("list", nrow(jobs))
 for (k in seq_len(nrow(jobs))) {
   j <- jobs[k, ]
   f <- file.path(cache_dir, paste0(safe_file(paste(j$fish, j$coral, j$zone)), ".rds"))
@@ -144,9 +154,20 @@ for (k in seq_len(nrow(jobs))) {
                          slope = colMeans(draws), lower95 = h["lower", ], upper95 = h["upper", ],
                          symbol = cl$symbols, trajectory = cl$class, cell = cl$text,
                          zone_records = sum(zd[[j$fish]] > 0), min_period_records = min_period_n)
+  dg <- attr(draws, "diag")
+  if (!is.null(dg)) diags[[k]] <- tibble(coral = j$coral, fish = j$fish, zone = j$zone, !!!as.list(dg))
 }
 long <- bind_rows(results)
 write.csv(long, out_path(res_dir, "period_slopes_long.csv"), row.names = FALSE)
+
+# Convergence diagnostics: one row per model, plus a one-line overview
+conv <- bind_rows(diags)
+if (nrow(conv)) {
+  write.csv(conv, out_path(res_dir, "convergence_summary.csv"), row.names = FALSE)
+  message(nrow(conv), " models: max R-hat = ", round(max(conv$max_rhat), 3),
+          "; min bulk ESS = ", round(min(conv$min_ess_bulk)), "; min tail ESS = ", round(min(conv$min_ess_tail)),
+          "; models with divergent transitions = ", sum(conv$divergent > 0))
+}
 # Sensitivity to the minimum-data rule: how many cells remain, and how many are not 'Stable', at stricter thresholds
 sens <- long |> distinct(coral, fish, zone, trajectory, zone_records, min_period_records) |>
   tidyr::crossing(min_records_per_period = c(1, 3, 5)) |> filter(min_period_records >= min_records_per_period) |>

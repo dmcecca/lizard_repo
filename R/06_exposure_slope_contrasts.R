@@ -66,7 +66,7 @@ nested <- lizard |>
   mutate(label = paste0(fish, " _ ", coral),
          data = purrr::map2(data, belt_mult, \(d, m) d |>
            mutate(fish_abundance = if (COUNT_MODEL) as.integer(round(fish_abundance / m)) else as.integer(round(fish_abundance)),
-                  area_1000 = if (COUNT_MODEL) 250 / m / 1000 else 1,   # 0.25 (5 m belt) or 0.05 (1 m belt); 1 = no offset
+                  area_1000 = if (COUNT_MODEL) 1 / m else 1,           # m = 1000 / area, so 1/m = 0.25 (5 m belt, 250 m2) or 0.05 (1 m belt, 50 m2); 1 = no offset
                   coral_abundance = suppressWarnings(as.numeric(coral_abundance)),
                   Exposure = factor(Exposure)) |>
            filter(!is.na(fish_abundance), !is.na(coral_abundance), !is.na(Exposure), !is.na(SiteTransect)) |>
